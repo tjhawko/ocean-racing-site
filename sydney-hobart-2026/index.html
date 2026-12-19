@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sydney-Hobart 2026: forecast before the start</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@400;500;600&amp;display=swap">
+<style>/* The Analysis page, the Guide, the front page and the forecast page. The colours, type and cards are the race
+ * page's (static/race.html). Every colour is a custom property, and the dark values are chosen steps. */
+
+:root {
+  color-scheme: light;
+  --font-display: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ink: #16191d;
+  --ink-soft: #59616b;
+  --ink-faint: #8a94a3;
+  --rule: #cfd4d9;
+  --rule-faint: #e9edf2;
+  --paper: #ffffff;
+  --card: #ffffff;
+  --accent: #1b3f6b;
+  --highlight: #fff4cf;
+
+  /* Fleet groups: three hues that stay apart for every kind of colour
+   * vision, plus grey for everything else. */
+  --g0: #257de0;
+  --g1: #f47230;
+  --g2: #00b894;
+  --g-other: #8c8c8c;
+  --up: #006c10;
+  --down: #c5302a;
+  /* gaining and losing: the two poles of one scale */
+  --gain: #257de0;
+  --loss: #dc3c3d;
+  --sail-0: #0e366b;
+  --sail-1: #5f84b8;
+  --sail-2: #c5d3e6;
+
+  --space-1: 0.4rem;
+  --space-2: 0.75rem;
+  --space-3: 1.25rem;
+  --space-4: 2rem;
+}
+
+/* Dark colours: by the device's setting unless the reader chose light, or by the reader's choice of dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    color-scheme: dark;
+    --ink: #eceef0;
+    --ink-soft: #a3abb4;
+    --ink-faint: #7d8896;
+    --rule: #3a4148;
+    --rule-faint: #242c35;
+    --paper: #14171a;
+    --card: #14171a;
+    --accent: #7da7d9;
+    --highlight: #3a3420;
+    --g0: #338ced;
+    --g1: #e76624;
+    --g2: #00a888;
+    --g-other: #8a8a8a;
+    --up: #53c556;
+    --down: #eb6263;
+    --gain: #338ced;
+    --loss: #eb6263;
+    --sail-0: #b7d3f7;
+    --sail-1: #5f8fd0;
+    --sail-2: #2c4a73;
+  }
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --ink: #eceef0;
+  --ink-soft: #a3abb4;
+  --ink-faint: #7d8896;
+  --rule: #3a4148;
+  --rule-faint: #242c35;
+  --paper: #14171a;
+  --card: #14171a;
+  --accent: #7da7d9;
+  --highlight: #3a3420;
+  --g0: #338ced;
+  --g1: #e76624;
+  --g2: #00a888;
+  --g-other: #8a8a8a;
+  --up: #53c556;
+  --down: #eb6263;
+  --gain: #338ced;
+  --loss: #eb6263;
+  --sail-0: #b7d3f7;
+  --sail-1: #5f8fd0;
+  --sail-2: #2c4a73;
+}
+:root[data-theme=light] { color-scheme: light; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { background: var(--paper); }
+a { color: var(--accent); }
+
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 0 auto;
+  padding: 12px 12px 3rem;
+  color: var(--ink);
+  max-width: 1280px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- header ---------- */
+
+header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "title status" "state state";
+  row-gap: 6px;
+  column-gap: var(--space-3);
+  align-items: baseline;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--paper);
+  padding-top: var(--space-2);
+}
+header h1 {
+  grid-area: title;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 24px;
+  line-height: 1.2;
+}
+#status {
+  grid-area: status;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+}
+#status .live {
+  background: var(--down);
+  color: #fff;
+  padding: 1px 6px;
+  margin-right: 0.5em;
+  font-weight: 600;
+}
+
+.site-nav { grid-area: status; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 8px; }
+.theme { font: inherit; font-size: 14px; color: var(--ink-soft); background: none; border: 0; padding: 4px 6px; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; white-space: nowrap; min-height: 0; }
+#state { grid-area: state; margin: 0; color: var(--ink-soft); font-size: 12.5px; }
+#state:empty { display: none; }
+.page-nav { grid-area: nav; font-size: 0.88rem; }
+.page-nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  margin-right: 1.5rem;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+.page-nav a:hover { color: var(--ink); border-bottom-color: var(--rule); }
+.page-nav a.on { color: var(--ink); border-bottom-color: var(--accent); font-weight: 500; }
+
+.header-controls {
+  grid-area: ctrl;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+.header-controls label { font-weight: 500; color: var(--ink); }
+.header-controls .ctl { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 500; color: var(--ink); }
+.header-controls .ctl[hidden], .header-controls label[hidden] { display: none; }
+.clear { font: inherit; line-height: 1; padding: 4px 9px; color: var(--ink); background: var(--card); border: 1px solid var(--rule); cursor: pointer; }
+.clear[hidden] { display: none; }
+.more { font: inherit; font-size: 0.8rem; margin: 0.3rem 0 0 0.3rem; padding: 4px 10px; color: var(--ink); background: var(--card); border: 1px solid var(--rule); cursor: pointer; }
+select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 0.25rem 0.5rem;
+  margin-left: 0.4rem;
+  max-width: 17rem;
+}
+.timebar { display: flex; align-items: center; gap: var(--space-2); flex: 1 1 26rem; min-width: 0; }
+.timebar input[type=range] { flex: 1; min-width: 8rem; accent-color: var(--accent); }
+#clock { white-space: nowrap; color: var(--ink); min-width: 15rem; }
+#clock small { color: var(--ink-faint); font-size: inherit; margin-left: 0.6em; }
+button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+}
+button:hover { border-color: var(--ink-faint); }
+#play { width: 2.2rem; }
+
+.card { padding: var(--space-3); border-right: 1px solid var(--rule); min-width: 0; }
+.card:last-child { border-right: none; }
+.card .label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+.card .value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.card .sub { display: block; margin-top: 0.3rem; font-size: 0.8rem; color: var(--ink-soft); }
+@media (max-width: 800px) {
+
+  .card { border-bottom: 1px solid var(--rule); }
+}
+
+/* ---------- panels ---------- */
+
+section { margin-bottom: var(--space-4); }
+.panel { border-top: 1px solid var(--rule); padding: 12px 0; margin-bottom: 12px; min-width: 0; }
+.panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2); margin-bottom: var(--space-2); }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: 16px; margin: 0; }
+h2 small { font-family: var(--font-body); font-size: 0.8rem; color: var(--ink-soft); font-weight: 400; margin-left: 0.6em; letter-spacing: 0; }
+.hint a { color: var(--accent); white-space: nowrap; }
+.guide h3 { font-weight: 700; font-size: 13.5px; margin: 12px 0 2px; }
+.guide h4 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); font-weight: 500; margin: var(--space-4) 0 0; }
+.guide p { margin: 0 0 0.4rem; max-width: 46rem; }
+.guide ul { margin: 0 0 0.6rem; padding-left: 1.2rem; max-width: 46rem; }
+.guide li { margin-bottom: 0.2rem; }
+.formula { font-family: var(--font-display); font-weight: 500; font-size: 0.98rem; color: var(--ink); margin: 0.15rem 0; }
+.guide dl { display: grid; grid-template-columns: 9.5rem minmax(0, 36rem); gap: 0.25rem var(--space-3); margin: 0 0 var(--space-2); font-size: 0.88rem; }
+.guide dt { color: var(--ink); font-weight: 600; font-size: 12.5px; padding-top: 0.1em; }
+.guide dd { margin: 0; color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .clear { min-width: 44px; min-height: 44px; }
+  .more { min-height: 44px; }
+  #boat-control label, #filter-control label { flex: 0 0 auto; } .guide dl { grid-template-columns: 1fr; gap: 0 0; } .guide dd { margin-bottom: 0.5rem; } }
+.hint { color: var(--ink-soft); font-size: 12.5px; margin: 0 0 var(--space-2); max-width: 62rem; }
+.tab-note { font-size: 0.9rem; margin-bottom: var(--space-3); }
+
+#map { height: 600px; background: var(--rule-faint); isolation: isolate; }  /* keeps the map's buttons under the fixed header */
+.plot { height: 620px; }
+.plot.short { height: 440px; }
+.plot.low { height: 340px; }
+.plot.mid { height: 540px; }
+
+.plot[hidden] { display: none; }
+
+.scroll { max-height: 600px; overflow: auto; }
+.scroll.tall { max-height: 70vh; }
+
+.seg { display: inline-flex; }
+.seg button { border-radius: 0; margin-left: -1px; font-size: 0.8rem; color: var(--ink-soft); }
+.seg button:first-child { margin-left: 0; }
+.seg button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); position: relative; }
+
+/* ---------- legends ---------- */
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.78rem; color: var(--ink-soft); margin: var(--space-2) 0; align-items: center; }
+.legend .key { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+.legend .stroke { width: 16px; height: 2px; display: inline-block; }
+.legend .ramp { display: inline-flex; }
+.legend .mark { color: var(--ink); font-size: 0.95rem; line-height: 1; }
+.legend .ramp i { width: 18px; height: 8px; display: inline-block; }
+
+/* ---------- tables ---------- */
+
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td { padding: 0.38rem 0.5rem; text-align: left; border-bottom: 1px solid var(--rule-faint); white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+th {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  font-weight: 500;
+  border-bottom: 1px solid var(--rule);
+  z-index: 1;
+}
+th.num, td.num { text-align: right; }
+
+#boats th[data-key=speed] { white-space: normal; min-width: 7rem; }
+td.speed { white-space: nowrap; }
+td.speed .figure { display: inline-block; min-width: 2.6rem; }
+td.speed .mark { display: inline-block; width: 1.9rem; text-align: left; font-size: 0.72rem; color: var(--ink-faint); }
+td.design { max-width: 9.5rem; overflow: hidden; text-overflow: ellipsis; }
+#boats td.name { max-width: 17rem; }
+td.speed .range { display: inline-block; position: relative; width: 4.5rem; height: 0.9rem; margin-right: 0.6rem; vertical-align: middle; border-left: 1px solid var(--rule-faint); border-right: 1px solid var(--rule-faint); background: linear-gradient(var(--rule), var(--rule)) 50% 0 / 1px 100% no-repeat; }
+td.speed .range i { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--ink-faint); }
+td.speed .range b { position: absolute; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--ink); }
+
+th.sorted { color: var(--ink); background: var(--highlight); }
+tbody tr { cursor: pointer; }
+tbody tr:hover td { background: var(--rule-faint); }
+tbody tr.picked td { background: var(--highlight); }
+table.plain tbody tr { cursor: default; }
+table.plain td { white-space: normal; }
+td.name { max-width: 15rem; overflow: hidden; text-overflow: ellipsis; }
+.standings td.name { max-width: 11.5rem; }
+
+td .tag { font-size: 0.72rem; color: var(--ink-faint); margin-left: 0.5em; }
+
+.done { color: var(--up); font-weight: 500; }
+
+/* ---------- method ---------- */
+
+.method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: var(--space-3) var(--space-4); margin-top: var(--space-2); }
+.method-grid h3 { font-size: 12.5px; color: var(--ink); font-weight: 600; margin: 0 0 2px; }
+.method-grid p { margin: 0; font-size: 0.86rem; color: var(--ink-soft); }
+.built { color: var(--ink-faint); font-size: 0.75rem; }
+.race-list { list-style: none; padding: 0; }
+.race-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--rule-faint); }
+.race-list a { color: var(--accent); text-decoration: none; font-size: 1.05rem; }
+.race-list a:hover { text-decoration: underline; }
+
+/* ---------- keyboard and motion ---------- */
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.panel-head .ctl { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 0.82rem; font-weight: 500; }
+button:disabled { color: var(--ink-faint); cursor: default; }
+
+/* ---------- phones ---------- */
+
+@media (max-width: 640px) {
+  body { padding: var(--space-2) var(--space-2) 2rem; }
+  header { position: static; }
+  header h1 { font-size: 19px; }
+  #status { white-space: normal; font-size: 0.72rem; }
+  .page-nav { display: flex; flex-wrap: wrap; }
+  .page-nav a { margin-right: 0; padding: 0.7rem 0.75rem 0.6rem; font-size: 0.95rem; }
+  .header-controls { gap: var(--space-2); }
+  .header-controls label, .header-controls .ctl { flex: 1 1 100%; display: flex; justify-content: space-between; align-items: center; }
+  select { flex: 1 1 0; width: 0; min-width: 0; max-width: none; min-height: 44px; }
+  button:not(.theme) { min-height: 44px; padding: 0.4rem 0.9rem; }
+  .seg button { font-size: 0.9rem; }
+  #play { width: 3rem; }
+  .timebar { flex: 1 1 100%; flex-wrap: wrap; }
+  .timebar input[type=range] { min-height: 44px; }
+  #clock { min-width: 0; flex: 1 1 100%; white-space: normal; }
+  .header-controls input[type=checkbox], .panel input[type=checkbox] { width: 1.3rem; height: 1.3rem; vertical-align: middle; }
+  .panel { padding: var(--space-3) 0; }
+  #map { height: 400px; }
+  .plot { height: 440px; }
+  .plot.short { height: 360px; }
+  .plot.low { height: 300px; }
+  .plot.mid { height: 460px; }
+  .hint { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; cursor: pointer; }
+  .hint.open { display: block; }
+
+  #board td, #board th, #boats td, #boats th { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+  #tab-guide table, #tab-method table, table.plain { display: block; overflow-x: auto; }
+  #tab-guide svg, #tab-method svg { max-width: 100%; height: auto; }
+}
+
+/* Tidal gates: one strip of the race a gate */
+#gates { display: grid; grid-template-columns: max-content 1fr max-content; gap: 0.6rem 0.75rem; align-items: center; font-size: 0.85rem; }
+
+#gates .state { color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#gates .days { grid-column: 2; position: relative; height: 1.1rem; font-size: 0.7rem; color: var(--ink-faint); }
+#gates .days span { position: absolute; border-left: 1px solid var(--rule); padding-left: 3px; white-space: nowrap; }
+.gates { display: grid; grid-template-columns: max-content 1fr max-content; gap: 0.6rem 0.75rem; align-items: center; font-size: 0.85rem; }
+
+.gates .state { color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gates .days { grid-column: 2; position: relative; height: 1.1rem; font-size: 0.7rem; color: var(--ink-faint); }
+.gates .days span { position: absolute; border-left: 1px solid var(--rule); padding-left: 3px; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  #gates { grid-template-columns: 1fr max-content; }
+  #gates .strip, #gates .days { grid-column: 1 / -1; }
+  .gates { grid-template-columns: 1fr; gap: 0.3rem; }
+  .gates .strip, .gates .days { grid-column: 1; }
+  .gates .state { white-space: normal; margin-bottom: 0.6rem; }
+}
+
+/* ---------- a page of text: the About page ---------- */
+
+main > section { border-top: 1px solid var(--rule); padding: 12px 0; margin-bottom: 12px; font-size: 15px; }
+/* the page opens with the site's rule and tab */
+main { position: relative; border-top: 2px solid var(--accent); padding-top: 14px; }
+main::before { content: ''; position: absolute; left: 0; top: -2px; width: 34px; height: 7px; background: var(--accent); }
+main > section:first-child { border-top: 0; padding-top: 0; }
+main > section > h2 { margin-bottom: 6px; }
+
+body { max-width: 1240px; }
+.fans { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 8px; }
+.fans figure { margin: 0; } .fans svg { width: 100%; height: auto; font-family: 'IBM Plex Sans Condensed', var(--font-body); font-size: 11px; fill: var(--ink-soft); }
+.fans figcaption { font-weight: 600; font-size: 13.5px; } .fans figcaption small { display: block; font-weight: 400; font-size: 12.5px; color: var(--ink-soft); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0 0 12px; }
+.tiles div { border-top: 1px solid var(--rule); padding: 8px 0; }
+.tiles b { display: block; font-size: 20px; font-weight: 700; }
+.tiles span { font-size: 12.5px; color: var(--ink-soft); }
+.tiles p { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+.terms th { text-align: left; font-weight: 600; text-transform: none; letter-spacing: 0; font-size: 12.5px; color: var(--ink); white-space: nowrap; padding-right: var(--space-3); } .terms { margin-bottom: var(--space-2); }
+</style></head><body>
+<header>
+  <h1>Sydney-Hobart 2026</h1>
+  <nav class="site-nav" aria-label="Site"><a class="theme" href="../">Index</a><button class="theme" id="theme" type="button"></button><script>
+(function () {
+  var root = document.documentElement, button = document.getElementById('theme'), choice = 'auto';
+  try { choice = localStorage.getItem('theme') || 'auto'; } catch (e) {}
+  function apply() {
+    if (choice === 'auto') delete root.dataset.theme; else root.dataset.theme = choice;
+    // a sun for light, a moon for dark and both for the device's setting, as text glyphs
+    button.textContent = {auto: '☀︎/☾︎', light: '☀︎', dark: '☾︎'}[choice];
+    button.title = {auto: 'Follow System Settings', light: 'Light Mode', dark: 'Dark Mode'}[choice];
+    button.setAttribute('aria-label', button.title);
+  }
+  apply();
+  button.addEventListener('click', function () {
+    choice = choice === 'auto' ? 'light' : choice === 'light' ? 'dark' : 'auto';
+    try { localStorage.setItem('theme', choice); } catch (e) {}
+    apply();
+    if (window.__race) window.dispatchEvent(new Event('themechange'));
+  });
+})();
+</script></nav>
+  <p id="state">Starts Saturday 26 December at 13:00 AEDT. The live page begins at the start. Forecast issued 19 December, reaching 132 hours into the race.</p>
+</header>
+<main>
+<p class="hint tab-note">Analysis below is a rough guide to how uncertainty in the weather forecast is likely to affect the fleet's pace.</p>
+<div class="tiles">
+  <div><span>Wind in the first 12 hours</span><b>11 kts</b><p>7 to 15 kts across 80% of forecasts</p></div>
+  <div><span>A 12 m boat after 132 hours</span><b>571 nm</b><p>571 to 571 nm across 80% of forecasts</p></div>
+  <div><span>Uncertainty in fleet pace</span><b>14%</b><p>Spread of the fleet's distance across forecasts</p></div>
+  <div><span>Uncertainty between boats</span><b>2.8%</b><p>Spread of one boat against the fleet across forecasts</p></div>
+</div>
+<section class="panel">
+  <div class="panel-head"><h2>Nautical miles made from the start</h2></div>
+  <p class="hint">Middle boat of each size band, sailed through 51 ECMWF forecasts. The line is the middle forecast and the bands hold 50% and 80%</p>
+  <div class="fans"><figure><figcaption>under 11.5 m<small>Toucan (Dh)</small></figcaption><svg viewBox='0 0 230 190' role='img' aria-label='Nautical miles made by hour, under 11.5 m'><line x1='36' x2='220' y1='164.0' y2='164.0' stroke='var(--rule-faint)'/><text x='31' y='167.0' text-anchor='end'>0</text><line x1='36' x2='220' y1='139.7' y2='139.7' stroke='var(--rule-faint)'/><text x='31' y='142.7' text-anchor='end'>100</text><line x1='36' x2='220' y1='115.3' y2='115.3' stroke='var(--rule-faint)'/><text x='31' y='118.3' text-anchor='end'>200</text><line x1='36' x2='220' y1='91.0' y2='91.0' stroke='var(--rule-faint)'/><text x='31' y='94.0' text-anchor='end'>300</text><line x1='36' x2='220' y1='66.7' y2='66.7' stroke='var(--rule-faint)'/><text x='31' y='69.7' text-anchor='end'>400</text><line x1='36' x2='220' y1='42.3' y2='42.3' stroke='var(--rule-faint)'/><text x='31' y='45.3' text-anchor='end'>500</text><line x1='36' x2='220' y1='18.0' y2='18.0' stroke='var(--rule-faint)'/><text x='31' y='21.0' text-anchor='end'>600</text><text x='36.0' y='180' text-anchor='middle'>0</text><text x='69.5' y='180' text-anchor='middle'>24</text><text x='102.9' y='180' text-anchor='middle'>48</text><text x='136.4' y='180' text-anchor='middle'>72</text><text x='169.8' y='180' text-anchor='middle'>96</text><text x='203.3' y='180' text-anchor='middle'>120</text><polygon points='36.0,164.0 40.2,159.3 44.4,153.5 48.5,148.5 52.7,144.3 56.9,140.0 61.1,135.2 65.3,130.1 69.5,126.1 73.6,121.5 77.8,117.6 82.0,112.6 86.2,108.4 90.4,104.4 94.5,100.1 98.7,95.8 102.9,91.6 107.1,87.7 111.3,83.5 115.5,79.8 119.6,75.7 123.8,71.3 128.0,67.5 132.2,62.8 136.4,57.6 140.5,53.6 144.7,49.7 148.9,47.1 153.1,43.7 157.3,40.5 161.5,37.2 165.6,34.7 169.8,34.2 174.0,31.6 178.2,27.8 182.4,25.4 186.5,25.1 190.7,25.1 194.9,25.1 199.1,25.1 203.3,25.1 207.5,25.1 211.6,25.1 215.8,25.1 220.0,25.1 220.0,25.1 215.8,25.1 211.6,25.1 207.5,28.2 203.3,31.0 199.1,33.3 194.9,34.2 190.7,34.4 186.5,35.7 182.4,37.1 178.2,40.5 174.0,44.4 169.8,48.0 165.6,51.3 161.5,54.8 157.3,58.7 153.1,63.5 148.9,67.9 144.7,72.1 140.5,75.8 136.4,79.4 132.2,84.5 128.0,88.4 123.8,93.1 119.6,96.7 115.5,100.8 111.3,104.7 107.1,108.3 102.9,112.7 98.7,116.8 94.5,120.0 90.4,122.6 86.2,125.7 82.0,129.1 77.8,131.6 73.6,135.5 69.5,138.7 65.3,142.0 61.1,144.3 56.9,147.0 52.7,150.2 48.5,153.6 44.4,157.0 40.2,160.6 36.0,164.0' fill='var(--gain)' opacity='0.18'/><polygon points='36.0,164.0 40.2,159.6 44.4,154.3 48.5,149.3 52.7,145.0 56.9,140.8 61.1,136.7 65.3,133.0 69.5,128.6 73.6,123.9 77.8,119.0 82.0,116.0 86.2,112.6 90.4,109.0 94.5,105.2 98.7,101.0 102.9,97.0 107.1,93.4 111.3,89.3 115.5,85.0 119.6,80.9 123.8,76.7 128.0,72.3 132.2,68.1 136.4,63.6 140.5,58.9 144.7,54.6 148.9,50.0 153.1,45.8 157.3,41.9 161.5,39.1 165.6,37.1 169.8,34.8 174.0,34.2 178.2,32.5 182.4,29.4 186.5,26.4 190.7,25.1 194.9,25.1 199.1,25.1 203.3,25.1 207.5,25.1 211.6,25.1 215.8,25.1 220.0,25.1 220.0,25.1 215.8,25.1 211.6,25.1 207.5,25.1 203.3,25.1 199.1,27.0 194.9,29.2 190.7,32.9 186.5,34.3 182.4,35.1 178.2,38.0 174.0,40.5 169.8,44.5 165.6,48.7 161.5,51.8 157.3,54.9 153.1,59.1 148.9,63.4 144.7,67.1 140.5,71.3 136.4,76.0 132.2,80.6 128.0,84.8 123.8,88.7 119.6,92.3 115.5,96.7 111.3,101.5 107.1,105.2 102.9,109.1 98.7,112.8 94.5,116.3 90.4,119.2 86.2,122.1 82.0,125.5 77.8,129.1 73.6,132.7 69.5,136.7 65.3,140.0 61.1,142.9 56.9,146.2 52.7,149.6 48.5,152.9 44.4,156.5 40.2,160.4 36.0,164.0' fill='var(--gain)' opacity='0.32'/><polyline points='36.0,164.0 40.2,160.1 44.4,155.5 48.5,150.8 52.7,147.2 56.9,144.1 61.1,140.4 65.3,137.3 69.5,133.6 73.6,130.4 77.8,125.8 82.0,120.9 86.2,117.6 90.4,114.5 94.5,111.7 98.7,108.3 102.9,104.5 107.1,101.0 111.3,96.7 115.5,92.3 119.6,88.8 123.8,83.8 128.0,78.5 132.2,73.4 136.4,68.4 140.5,63.9 144.7,58.9 148.9,54.9 153.1,51.4 157.3,47.4 161.5,44.4 165.6,41.5 169.8,38.6 174.0,36.0 178.2,34.5 182.4,34.1 186.5,32.3 190.7,29.6 194.9,26.8 199.1,25.1 203.3,25.1 207.5,25.1 211.6,25.1 215.8,25.1 220.0,25.1' fill='none' stroke='var(--gain)' stroke-width='2'/><text x='216.0' y='17.1' text-anchor='end' fill='var(--ink)'>571 nm</text><circle cx='40.2' cy='160.1' r='7' fill='transparent'><title>After 3 hours: 16 nm, half of members 15 to 18, 80% of members 14 to 19</title></circle><circle cx='44.4' cy='155.5' r='7' fill='transparent'><title>After 6 hours: 35 nm, half of members 31 to 40, 80% of members 29 to 43</title></circle><circle cx='48.5' cy='150.8' r='7' fill='transparent'><title>After 9 hours: 54 nm, half of members 46 to 60, 80% of members 43 to 64</title></circle><circle cx='52.7' cy='147.2' r='7' fill='transparent'><title>After 12 hours: 69 nm, half of members 59 to 78, 80% of members 57 to 81</title></circle><circle cx='56.9' cy='144.1' r='7' fill='transparent'><title>After 15 hours: 82 nm, half of members 73 to 95, 80% of members 70 to 99</title></circle><circle cx='61.1' cy='140.4' r='7' fill='transparent'><title>After 18 hours: 97 nm, half of members 87 to 112, 80% of members 81 to 118</title></circle><circle cx='65.3' cy='137.3' r='7' fill='transparent'><title>After 21 hours: 110 nm, half of members 99 to 128, 80% of members 90 to 139</title></circle><circle cx='69.5' cy='133.6' r='7' fill='transparent'><title>After 24 hours: 125 nm, half of members 112 to 145, 80% of members 104 to 156</title></circle><circle cx='73.6' cy='130.4' r='7' fill='transparent'><title>After 27 hours: 138 nm, half of members 129 to 165, 80% of members 117 to 175</title></circle><circle cx='77.8' cy='125.8' r='7' fill='transparent'><title>After 30 hours: 157 nm, half of members 143 to 185, 80% of members 133 to 191</title></circle><circle cx='82.0' cy='120.9' r='7' fill='transparent'><title>After 33 hours: 177 nm, half of members 158 to 197, 80% of members 143 to 211</title></circle><circle cx='86.2' cy='117.6' r='7' fill='transparent'><title>After 36 hours: 191 nm, half of members 172 to 211, 80% of members 158 to 228</title></circle><circle cx='90.4' cy='114.5' r='7' fill='transparent'><title>After 39 hours: 203 nm, half of members 184 to 226, 80% of members 170 to 245</title></circle><circle cx='94.5' cy='111.7' r='7' fill='transparent'><title>After 42 hours: 215 nm, half of members 196 to 242, 80% of members 181 to 263</title></circle><circle cx='98.7' cy='108.3' r='7' fill='transparent'><title>After 45 hours: 229 nm, half of members 210 to 259, 80% of members 194 to 280</title></circle><circle cx='102.9' cy='104.5' r='7' fill='transparent'><title>After 48 hours: 245 nm, half of members 226 to 275, 80% of members 211 to 298</title></circle><circle cx='107.1' cy='101.0' r='7' fill='transparent'><title>After 51 hours: 259 nm, half of members 242 to 290, 80% of members 229 to 313</title></circle><circle cx='111.3' cy='96.7' r='7' fill='transparent'><title>After 54 hours: 277 nm, half of members 257 to 307, 80% of members 244 to 331</title></circle><circle cx='115.5' cy='92.3' r='7' fill='transparent'><title>After 57 hours: 295 nm, half of members 276 to 325, 80% of members 260 to 346</title></circle><circle cx='119.6' cy='88.8' r='7' fill='transparent'><title>After 60 hours: 309 nm, half of members 295 to 342, 80% of members 276 to 363</title></circle><circle cx='123.8' cy='83.8' r='7' fill='transparent'><title>After 63 hours: 329 nm, half of members 310 to 359, 80% of members 291 to 381</title></circle><circle cx='128.0' cy='78.5' r='7' fill='transparent'><title>After 66 hours: 351 nm, half of members 325 to 377, 80% of members 311 to 397</title></circle><circle cx='132.2' cy='73.4' r='7' fill='transparent'><title>After 69 hours: 372 nm, half of members 343 to 394, 80% of members 327 to 416</title></circle><circle cx='136.4' cy='68.4' r='7' fill='transparent'><title>After 72 hours: 393 nm, half of members 362 to 412, 80% of members 348 to 437</title></circle><circle cx='140.5' cy='63.9' r='7' fill='transparent'><title>After 75 hours: 411 nm, half of members 381 to 432, 80% of members 363 to 454</title></circle><circle cx='144.7' cy='58.9' r='7' fill='transparent'><title>After 78 hours: 432 nm, half of members 398 to 450, 80% of members 378 to 470</title></circle><circle cx='148.9' cy='54.9' r='7' fill='transparent'><title>After 81 hours: 449 nm, half of members 413 to 469, 80% of members 395 to 480</title></circle><circle cx='153.1' cy='51.4' r='7' fill='transparent'><title>After 84 hours: 463 nm, half of members 431 to 486, 80% of members 413 to 494</title></circle><circle cx='157.3' cy='47.4' r='7' fill='transparent'><title>After 87 hours: 479 nm, half of members 448 to 502, 80% of members 433 to 507</title></circle><circle cx='161.5' cy='44.4' r='7' fill='transparent'><title>After 90 hours: 492 nm, half of members 461 to 513, 80% of members 449 to 521</title></circle><circle cx='165.6' cy='41.5' r='7' fill='transparent'><title>After 93 hours: 503 nm, half of members 474 to 522, 80% of members 463 to 531</title></circle><circle cx='169.8' cy='38.6' r='7' fill='transparent'><title>After 96 hours: 515 nm, half of members 491 to 531, 80% of members 477 to 534</title></circle><circle cx='174.0' cy='36.0' r='7' fill='transparent'><title>After 99 hours: 526 nm, half of members 508 to 533, 80% of members 492 to 544</title></circle><circle cx='178.2' cy='34.5' r='7' fill='transparent'><title>After 102 hours: 532 nm, half of members 518 to 540, 80% of members 507 to 560</title></circle><circle cx='182.4' cy='34.1' r='7' fill='transparent'><title>After 105 hours: 534 nm, half of members 530 to 553, 80% of members 522 to 570</title></circle><circle cx='186.5' cy='32.3' r='7' fill='transparent'><title>After 108 hours: 541 nm, half of members 533 to 566, 80% of members 527 to 571</title></circle><circle cx='190.7' cy='29.6' r='7' fill='transparent'><title>After 111 hours: 552 nm, half of members 539 to 571, 80% of members 533 to 571</title></circle><circle cx='194.9' cy='26.8' r='7' fill='transparent'><title>After 114 hours: 564 nm, half of members 554 to 571, 80% of members 533 to 571</title></circle><circle cx='199.1' cy='25.1' r='7' fill='transparent'><title>After 117 hours: 571 nm, half of members 563 to 571, 80% of members 537 to 571</title></circle><circle cx='203.3' cy='25.1' r='7' fill='transparent'><title>After 120 hours: 571 nm, half of members 571 to 571, 80% of members 547 to 571</title></circle><circle cx='207.5' cy='25.1' r='7' fill='transparent'><title>After 123 hours: 571 nm, half of members 571 to 571, 80% of members 558 to 571</title></circle><circle cx='211.6' cy='25.1' r='7' fill='transparent'><title>After 126 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='215.8' cy='25.1' r='7' fill='transparent'><title>After 129 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='220.0' cy='25.1' r='7' fill='transparent'><title>After 132 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle></svg></figure><figure><figcaption>11.5 to 13.5<small>Navy One</small></figcaption><svg viewBox='0 0 230 190' role='img' aria-label='Nautical miles made by hour, 11.5 to 13.5'><line x1='36' x2='220' y1='164.0' y2='164.0' stroke='var(--rule-faint)'/><text x='31' y='167.0' text-anchor='end'>0</text><line x1='36' x2='220' y1='139.7' y2='139.7' stroke='var(--rule-faint)'/><text x='31' y='142.7' text-anchor='end'>100</text><line x1='36' x2='220' y1='115.3' y2='115.3' stroke='var(--rule-faint)'/><text x='31' y='118.3' text-anchor='end'>200</text><line x1='36' x2='220' y1='91.0' y2='91.0' stroke='var(--rule-faint)'/><text x='31' y='94.0' text-anchor='end'>300</text><line x1='36' x2='220' y1='66.7' y2='66.7' stroke='var(--rule-faint)'/><text x='31' y='69.7' text-anchor='end'>400</text><line x1='36' x2='220' y1='42.3' y2='42.3' stroke='var(--rule-faint)'/><text x='31' y='45.3' text-anchor='end'>500</text><line x1='36' x2='220' y1='18.0' y2='18.0' stroke='var(--rule-faint)'/><text x='31' y='21.0' text-anchor='end'>600</text><text x='36.0' y='180' text-anchor='middle'>0</text><text x='69.5' y='180' text-anchor='middle'>24</text><text x='102.9' y='180' text-anchor='middle'>48</text><text x='136.4' y='180' text-anchor='middle'>72</text><text x='169.8' y='180' text-anchor='middle'>96</text><text x='203.3' y='180' text-anchor='middle'>120</text><polygon points='36.0,164.0 40.2,158.9 44.4,152.7 48.5,147.4 52.7,142.8 56.9,138.1 61.1,132.7 65.3,126.9 69.5,122.4 73.6,118.8 77.8,114.2 82.0,108.6 86.2,104.5 90.4,99.9 94.5,95.3 98.7,90.9 102.9,86.2 107.1,81.8 111.3,77.9 115.5,73.7 119.6,69.5 123.8,65.0 128.0,59.9 132.2,55.6 136.4,50.7 140.5,46.8 144.7,43.6 148.9,39.5 153.1,36.7 157.3,34.5 161.5,34.1 165.6,31.1 169.8,28.6 174.0,25.1 178.2,25.1 182.4,25.1 186.5,25.1 190.7,25.1 194.9,25.1 199.1,25.1 203.3,25.1 207.5,25.1 211.6,25.1 215.8,25.1 220.0,25.1 220.0,25.1 215.8,25.1 211.6,25.1 207.5,25.1 203.3,25.1 199.1,26.9 194.9,28.9 190.7,31.8 186.5,34.2 182.4,34.4 178.2,35.8 174.0,38.9 169.8,42.6 165.6,45.7 161.5,48.5 157.3,51.1 153.1,55.1 148.9,60.9 144.7,64.7 140.5,68.3 136.4,71.9 132.2,76.4 128.0,82.2 123.8,86.6 119.6,91.1 115.5,95.5 111.3,99.9 107.1,103.7 102.9,108.1 98.7,112.6 94.5,116.2 90.4,119.5 86.2,122.9 82.0,126.7 77.8,129.4 73.6,132.9 69.5,136.5 65.3,140.0 61.1,142.5 56.9,145.8 52.7,149.1 48.5,152.8 44.4,156.5 40.2,160.4 36.0,164.0' fill='var(--gain)' opacity='0.18'/><polygon points='36.0,164.0 40.2,159.3 44.4,153.6 48.5,148.3 52.7,143.7 56.9,139.0 61.1,134.6 65.3,130.4 69.5,125.6 73.6,120.8 77.8,115.7 82.0,112.2 86.2,108.4 90.4,104.5 94.5,99.9 98.7,95.6 102.9,91.3 107.1,87.0 111.3,82.5 115.5,78.2 119.6,73.9 123.8,69.6 128.0,65.0 132.2,60.2 136.4,55.2 140.5,51.4 144.7,47.6 148.9,43.4 153.1,39.0 157.3,35.8 161.5,34.4 165.6,33.8 169.8,29.9 174.0,26.2 178.2,25.1 182.4,25.1 186.5,25.1 190.7,25.1 194.9,25.1 199.1,25.1 203.3,25.1 207.5,25.1 211.6,25.1 215.8,25.1 220.0,25.1 220.0,25.1 215.8,25.1 211.6,25.1 207.5,25.1 203.3,25.1 199.1,25.1 194.9,25.1 190.7,27.5 186.5,30.6 182.4,34.0 178.2,34.3 174.0,35.8 169.8,38.6 165.6,41.4 161.5,43.8 157.3,46.7 153.1,50.3 148.9,54.4 144.7,59.5 140.5,64.2 136.4,68.5 132.2,73.1 128.0,77.7 123.8,82.1 119.6,86.6 115.5,91.0 111.3,96.2 107.1,101.4 102.9,105.1 98.7,109.0 94.5,112.4 90.4,115.5 86.2,119.0 82.0,123.1 77.8,126.7 73.6,130.2 69.5,134.5 65.3,138.1 61.1,141.4 56.9,145.0 52.7,148.5 48.5,152.1 44.4,155.9 40.2,160.1 36.0,164.0' fill='var(--gain)' opacity='0.32'/><polyline points='36.0,164.0 40.2,159.8 44.4,154.8 48.5,149.9 52.7,146.1 56.9,142.7 61.1,138.6 65.3,135.7 69.5,131.8 73.6,127.3 77.8,122.9 82.0,119.2 86.2,115.4 90.4,111.4 94.5,107.6 98.7,103.8 102.9,99.7 107.1,95.9 111.3,91.7 115.5,87.7 119.6,82.8 123.8,76.6 128.0,70.6 132.2,65.4 136.4,60.3 140.5,56.2 144.7,52.2 148.9,48.1 153.1,45.0 157.3,42.0 161.5,38.8 165.6,36.0 169.8,34.4 174.0,34.1 178.2,31.4 182.4,27.7 186.5,25.1 190.7,25.1 194.9,25.1 199.1,25.1 203.3,25.1 207.5,25.1 211.6,25.1 215.8,25.1 220.0,25.1' fill='none' stroke='var(--gain)' stroke-width='2'/><text x='216.0' y='17.1' text-anchor='end' fill='var(--ink)'>571 nm</text><circle cx='40.2' cy='159.8' r='7' fill='transparent'><title>After 3 hours: 17 nm, half of members 16 to 19, 80% of members 15 to 21</title></circle><circle cx='44.4' cy='154.8' r='7' fill='transparent'><title>After 6 hours: 38 nm, half of members 33 to 43, 80% of members 31 to 47</title></circle><circle cx='48.5' cy='149.9' r='7' fill='transparent'><title>After 9 hours: 58 nm, half of members 49 to 65, 80% of members 46 to 68</title></circle><circle cx='52.7' cy='146.1' r='7' fill='transparent'><title>After 12 hours: 74 nm, half of members 64 to 83, 80% of members 61 to 87</title></circle><circle cx='56.9' cy='142.7' r='7' fill='transparent'><title>After 15 hours: 88 nm, half of members 78 to 103, 80% of members 75 to 106</title></circle><circle cx='61.1' cy='138.6' r='7' fill='transparent'><title>After 18 hours: 104 nm, half of members 93 to 121, 80% of members 88 to 129</title></circle><circle cx='65.3' cy='135.7' r='7' fill='transparent'><title>After 21 hours: 116 nm, half of members 106 to 138, 80% of members 98 to 153</title></circle><circle cx='69.5' cy='131.8' r='7' fill='transparent'><title>After 24 hours: 132 nm, half of members 121 to 158, 80% of members 113 to 171</title></circle><circle cx='73.6' cy='127.3' r='7' fill='transparent'><title>After 27 hours: 151 nm, half of members 139 to 178, 80% of members 128 to 186</title></circle><circle cx='77.8' cy='122.9' r='7' fill='transparent'><title>After 30 hours: 169 nm, half of members 153 to 198, 80% of members 142 to 205</title></circle><circle cx='82.0' cy='119.2' r='7' fill='transparent'><title>After 33 hours: 184 nm, half of members 168 to 213, 80% of members 153 to 227</title></circle><circle cx='86.2' cy='115.4' r='7' fill='transparent'><title>After 36 hours: 200 nm, half of members 185 to 229, 80% of members 169 to 244</title></circle><circle cx='90.4' cy='111.4' r='7' fill='transparent'><title>After 39 hours: 216 nm, half of members 199 to 245, 80% of members 183 to 263</title></circle><circle cx='94.5' cy='107.6' r='7' fill='transparent'><title>After 42 hours: 232 nm, half of members 212 to 263, 80% of members 196 to 282</title></circle><circle cx='98.7' cy='103.8' r='7' fill='transparent'><title>After 45 hours: 248 nm, half of members 226 to 281, 80% of members 211 to 301</title></circle><circle cx='102.9' cy='99.7' r='7' fill='transparent'><title>After 48 hours: 264 nm, half of members 242 to 299, 80% of members 230 to 320</title></circle><circle cx='107.1' cy='95.9' r='7' fill='transparent'><title>After 51 hours: 280 nm, half of members 257 to 317, 80% of members 248 to 338</title></circle><circle cx='111.3' cy='91.7' r='7' fill='transparent'><title>After 54 hours: 297 nm, half of members 279 to 335, 80% of members 263 to 354</title></circle><circle cx='115.5' cy='87.7' r='7' fill='transparent'><title>After 57 hours: 314 nm, half of members 300 to 353, 80% of members 281 to 371</title></circle><circle cx='119.6' cy='82.8' r='7' fill='transparent'><title>After 60 hours: 334 nm, half of members 318 to 370, 80% of members 300 to 388</title></circle><circle cx='123.8' cy='76.6' r='7' fill='transparent'><title>After 63 hours: 359 nm, half of members 337 to 388, 80% of members 318 to 407</title></circle><circle cx='128.0' cy='70.6' r='7' fill='transparent'><title>After 66 hours: 384 nm, half of members 355 to 407, 80% of members 336 to 428</title></circle><circle cx='132.2' cy='65.4' r='7' fill='transparent'><title>After 69 hours: 405 nm, half of members 374 to 427, 80% of members 360 to 446</title></circle><circle cx='136.4' cy='60.3' r='7' fill='transparent'><title>After 72 hours: 426 nm, half of members 392 to 447, 80% of members 378 to 466</title></circle><circle cx='140.5' cy='56.2' r='7' fill='transparent'><title>After 75 hours: 443 nm, half of members 410 to 463, 80% of members 393 to 482</title></circle><circle cx='144.7' cy='52.2' r='7' fill='transparent'><title>After 78 hours: 460 nm, half of members 430 to 478, 80% of members 408 to 495</title></circle><circle cx='148.9' cy='48.1' r='7' fill='transparent'><title>After 81 hours: 476 nm, half of members 450 to 496, 80% of members 424 to 512</title></circle><circle cx='153.1' cy='45.0' r='7' fill='transparent'><title>After 84 hours: 489 nm, half of members 467 to 514, 80% of members 448 to 523</title></circle><circle cx='157.3' cy='42.0' r='7' fill='transparent'><title>After 87 hours: 501 nm, half of members 482 to 527, 80% of members 464 to 532</title></circle><circle cx='161.5' cy='38.8' r='7' fill='transparent'><title>After 90 hours: 515 nm, half of members 494 to 533, 80% of members 475 to 534</title></circle><circle cx='165.6' cy='36.0' r='7' fill='transparent'><title>After 93 hours: 526 nm, half of members 504 to 535, 80% of members 486 to 546</title></circle><circle cx='169.8' cy='34.4' r='7' fill='transparent'><title>After 96 hours: 532 nm, half of members 515 to 551, 80% of members 499 to 556</title></circle><circle cx='174.0' cy='34.1' r='7' fill='transparent'><title>After 99 hours: 534 nm, half of members 527 to 566, 80% of members 514 to 571</title></circle><circle cx='178.2' cy='31.4' r='7' fill='transparent'><title>After 102 hours: 545 nm, half of members 533 to 571, 80% of members 527 to 571</title></circle><circle cx='182.4' cy='27.7' r='7' fill='transparent'><title>After 105 hours: 560 nm, half of members 534 to 571, 80% of members 533 to 571</title></circle><circle cx='186.5' cy='25.1' r='7' fill='transparent'><title>After 108 hours: 571 nm, half of members 548 to 571, 80% of members 534 to 571</title></circle><circle cx='190.7' cy='25.1' r='7' fill='transparent'><title>After 111 hours: 571 nm, half of members 561 to 571, 80% of members 543 to 571</title></circle><circle cx='194.9' cy='25.1' r='7' fill='transparent'><title>After 114 hours: 571 nm, half of members 571 to 571, 80% of members 555 to 571</title></circle><circle cx='199.1' cy='25.1' r='7' fill='transparent'><title>After 117 hours: 571 nm, half of members 571 to 571, 80% of members 564 to 571</title></circle><circle cx='203.3' cy='25.1' r='7' fill='transparent'><title>After 120 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='207.5' cy='25.1' r='7' fill='transparent'><title>After 123 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='211.6' cy='25.1' r='7' fill='transparent'><title>After 126 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='215.8' cy='25.1' r='7' fill='transparent'><title>After 129 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='220.0' cy='25.1' r='7' fill='transparent'><title>After 132 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle></svg></figure><figure><figcaption>13.5 to 16<small>Sintara</small></figcaption><svg viewBox='0 0 230 190' role='img' aria-label='Nautical miles made by hour, 13.5 to 16'><line x1='36' x2='220' y1='164.0' y2='164.0' stroke='var(--rule-faint)'/><text x='31' y='167.0' text-anchor='end'>0</text><line x1='36' x2='220' y1='139.7' y2='139.7' stroke='var(--rule-faint)'/><text x='31' y='142.7' text-anchor='end'>100</text><line x1='36' x2='220' y1='115.3' y2='115.3' stroke='var(--rule-faint)'/><text x='31' y='118.3' text-anchor='end'>200</text><line x1='36' x2='220' y1='91.0' y2='91.0' stroke='var(--rule-faint)'/><text x='31' y='94.0' text-anchor='end'>300</text><line x1='36' x2='220' y1='66.7' y2='66.7' stroke='var(--rule-faint)'/><text x='31' y='69.7' text-anchor='end'>400</text><line x1='36' x2='220' y1='42.3' y2='42.3' stroke='var(--rule-faint)'/><text x='31' y='45.3' text-anchor='end'>500</text><line x1='36' x2='220' y1='18.0' y2='18.0' stroke='var(--rule-faint)'/><text x='31' y='21.0' text-anchor='end'>600</text><text x='36.0' y='180' text-anchor='middle'>0</text><text x='69.5' y='180' text-anchor='middle'>24</text><text x='102.9' y='180' text-anchor='middle'>48</text><text x='136.4' y='180' text-anchor='middle'>72</text><text x='169.8' y='180' text-anchor='middle'>96</text><text x='203.3' y='180' text-anchor='middle'>120</text><polygon points='36.0,164.0 40.2,158.7 44.4,152.1 48.5,146.7 52.7,141.7 56.9,136.5 61.1,130.8 65.3,124.9 69.5,120.0 73.6,116.8 77.8,111.7 82.0,105.9 86.2,101.6 90.4,97.0 94.5,92.1 98.7,87.3 102.9,82.5 107.1,78.0 111.3,74.3 115.5,70.0 119.6,65.3 123.8,60.7 128.0,56.0 132.2,51.9 136.4,47.6 140.5,44.2 144.7,39.8 148.9,35.6 153.1,34.4 157.3,33.8 161.5,29.2 165.6,25.5 169.8,25.1 174.0,25.1 178.2,25.1 182.4,25.1 186.5,25.1 190.7,25.1 194.9,25.1 199.1,25.1 203.3,25.1 207.5,25.1 211.6,25.1 215.8,25.1 220.0,25.1 220.0,25.1 215.8,25.1 211.6,25.1 207.5,25.1 203.3,25.1 199.1,25.1 194.9,25.1 190.7,26.9 186.5,30.4 182.4,33.8 178.2,34.3 174.0,35.1 169.8,38.0 165.6,40.7 161.5,43.3 157.3,46.4 153.1,49.5 148.9,53.9 144.7,57.9 140.5,61.9 136.4,65.8 132.2,72.0 128.0,77.0 123.8,81.9 119.6,86.9 115.5,91.6 111.3,95.1 107.1,99.5 102.9,104.7 98.7,108.8 94.5,112.8 90.4,116.9 86.2,120.2 82.0,123.8 77.8,127.4 73.6,131.1 69.5,135.3 65.3,139.0 61.1,141.5 56.9,144.8 52.7,148.3 48.5,152.2 44.4,156.2 40.2,160.2 36.0,164.0' fill='var(--gain)' opacity='0.18'/><polygon points='36.0,164.0 40.2,159.1 44.4,153.1 48.5,147.6 52.7,142.8 56.9,137.7 61.1,133.0 65.3,128.3 69.5,123.7 73.6,118.4 77.8,113.7 82.0,110.1 86.2,105.9 90.4,101.4 94.5,96.8 98.7,92.1 102.9,87.3 107.1,82.5 111.3,77.8 115.5,73.1 119.6,68.4 123.8,63.8 128.0,59.7 132.2,55.2 136.4,50.9 140.5,47.2 144.7,43.2 148.9,38.8 153.1,35.5 157.3,34.2 161.5,32.1 165.6,28.4 169.8,25.1 174.0,25.1 178.2,25.1 182.4,25.1 186.5,25.1 190.7,25.1 194.9,25.1 199.1,25.1 203.3,25.1 207.5,25.1 211.6,25.1 215.8,25.1 220.0,25.1 220.0,25.1 215.8,25.1 211.6,25.1 207.5,25.1 203.3,25.1 199.1,25.1 194.9,25.1 190.7,25.1 186.5,25.9 182.4,28.9 178.2,32.5 174.0,34.2 169.8,35.0 165.6,37.2 161.5,40.1 157.3,42.7 153.1,45.7 148.9,49.5 144.7,53.8 140.5,58.7 136.4,63.1 132.2,67.5 128.0,72.4 123.8,77.3 119.6,81.8 115.5,86.9 111.3,91.6 107.1,96.6 102.9,101.5 98.7,106.1 94.5,109.7 90.4,113.0 86.2,117.0 82.0,121.0 77.8,124.7 73.6,128.6 69.5,132.9 65.3,136.8 61.1,140.2 56.9,144.2 52.7,147.9 48.5,151.6 44.4,155.5 40.2,160.0 36.0,164.0' fill='var(--gain)' opacity='0.32'/><polyline points='36.0,164.0 40.2,159.6 44.4,154.3 48.5,149.3 52.7,145.3 56.9,141.7 61.1,137.7 65.3,134.5 69.5,130.3 73.6,125.3 77.8,120.9 82.0,117.2 86.2,113.3 90.4,109.0 94.5,105.3 98.7,100.7 102.9,96.6 107.1,92.5 111.3,87.6 115.5,82.8 119.6,78.0 123.8,72.1 128.0,65.9 132.2,60.5 136.4,56.8 140.5,53.3 144.7,48.2 148.9,44.4 153.1,40.0 157.3,37.0 161.5,34.7 165.6,34.2 169.8,32.2 174.0,28.8 178.2,25.1 182.4,25.1 186.5,25.1 190.7,25.1 194.9,25.1 199.1,25.1 203.3,25.1 207.5,25.1 211.6,25.1 215.8,25.1 220.0,25.1' fill='none' stroke='var(--gain)' stroke-width='2'/><text x='216.0' y='17.1' text-anchor='end' fill='var(--ink)'>571 nm</text><circle cx='40.2' cy='159.6' r='7' fill='transparent'><title>After 3 hours: 18 nm, half of members 17 to 20, 80% of members 16 to 22</title></circle><circle cx='44.4' cy='154.3' r='7' fill='transparent'><title>After 6 hours: 40 nm, half of members 35 to 45, 80% of members 32 to 49</title></circle><circle cx='48.5' cy='149.3' r='7' fill='transparent'><title>After 9 hours: 61 nm, half of members 51 to 67, 80% of members 48 to 71</title></circle><circle cx='52.7' cy='145.3' r='7' fill='transparent'><title>After 12 hours: 77 nm, half of members 66 to 87, 80% of members 64 to 92</title></circle><circle cx='56.9' cy='141.7' r='7' fill='transparent'><title>After 15 hours: 92 nm, half of members 81 to 108, 80% of members 79 to 113</title></circle><circle cx='61.1' cy='137.7' r='7' fill='transparent'><title>After 18 hours: 108 nm, half of members 98 to 127, 80% of members 93 to 136</title></circle><circle cx='65.3' cy='134.5' r='7' fill='transparent'><title>After 21 hours: 121 nm, half of members 112 to 147, 80% of members 103 to 161</title></circle><circle cx='69.5' cy='130.3' r='7' fill='transparent'><title>After 24 hours: 139 nm, half of members 128 to 166, 80% of members 118 to 181</title></circle><circle cx='73.6' cy='125.3' r='7' fill='transparent'><title>After 27 hours: 159 nm, half of members 145 to 187, 80% of members 135 to 194</title></circle><circle cx='77.8' cy='120.9' r='7' fill='transparent'><title>After 30 hours: 177 nm, half of members 162 to 207, 80% of members 150 to 215</title></circle><circle cx='82.0' cy='117.2' r='7' fill='transparent'><title>After 33 hours: 192 nm, half of members 177 to 222, 80% of members 165 to 239</title></circle><circle cx='86.2' cy='113.3' r='7' fill='transparent'><title>After 36 hours: 208 nm, half of members 193 to 239, 80% of members 180 to 257</title></circle><circle cx='90.4' cy='109.0' r='7' fill='transparent'><title>After 39 hours: 226 nm, half of members 210 to 257, 80% of members 194 to 275</title></circle><circle cx='94.5' cy='105.3' r='7' fill='transparent'><title>After 42 hours: 241 nm, half of members 223 to 276, 80% of members 210 to 295</title></circle><circle cx='98.7' cy='100.7' r='7' fill='transparent'><title>After 45 hours: 260 nm, half of members 238 to 296, 80% of members 227 to 315</title></circle><circle cx='102.9' cy='96.6' r='7' fill='transparent'><title>After 48 hours: 277 nm, half of members 257 to 315, 80% of members 244 to 335</title></circle><circle cx='107.1' cy='92.5' r='7' fill='transparent'><title>After 51 hours: 294 nm, half of members 277 to 335, 80% of members 265 to 353</title></circle><circle cx='111.3' cy='87.6' r='7' fill='transparent'><title>After 54 hours: 314 nm, half of members 298 to 354, 80% of members 283 to 369</title></circle><circle cx='115.5' cy='82.8' r='7' fill='transparent'><title>After 57 hours: 334 nm, half of members 317 to 373, 80% of members 298 to 386</title></circle><circle cx='119.6' cy='78.0' r='7' fill='transparent'><title>After 60 hours: 353 nm, half of members 338 to 393, 80% of members 317 to 406</title></circle><circle cx='123.8' cy='72.1' r='7' fill='transparent'><title>After 63 hours: 378 nm, half of members 356 to 412, 80% of members 338 to 424</title></circle><circle cx='128.0' cy='65.9' r='7' fill='transparent'><title>After 66 hours: 403 nm, half of members 376 to 429, 80% of members 358 to 444</title></circle><circle cx='132.2' cy='60.5' r='7' fill='transparent'><title>After 69 hours: 425 nm, half of members 397 to 447, 80% of members 378 to 461</title></circle><circle cx='136.4' cy='56.8' r='7' fill='transparent'><title>After 72 hours: 441 nm, half of members 415 to 465, 80% of members 403 to 479</title></circle><circle cx='140.5' cy='53.3' r='7' fill='transparent'><title>After 75 hours: 455 nm, half of members 433 to 480, 80% of members 420 to 492</title></circle><circle cx='144.7' cy='48.2' r='7' fill='transparent'><title>After 78 hours: 476 nm, half of members 453 to 496, 80% of members 436 to 511</title></circle><circle cx='148.9' cy='44.4' r='7' fill='transparent'><title>After 81 hours: 491 nm, half of members 470 to 514, 80% of members 453 to 528</title></circle><circle cx='153.1' cy='40.0' r='7' fill='transparent'><title>After 84 hours: 510 nm, half of members 486 to 528, 80% of members 471 to 533</title></circle><circle cx='157.3' cy='37.0' r='7' fill='transparent'><title>After 87 hours: 522 nm, half of members 499 to 533, 80% of members 483 to 535</title></circle><circle cx='161.5' cy='34.7' r='7' fill='transparent'><title>After 90 hours: 531 nm, half of members 509 to 542, 80% of members 496 to 554</title></circle><circle cx='165.6' cy='34.2' r='7' fill='transparent'><title>After 93 hours: 533 nm, half of members 521 to 557, 80% of members 507 to 569</title></circle><circle cx='169.8' cy='32.2' r='7' fill='transparent'><title>After 96 hours: 541 nm, half of members 530 to 571, 80% of members 518 to 571</title></circle><circle cx='174.0' cy='28.8' r='7' fill='transparent'><title>After 99 hours: 556 nm, half of members 533 to 571, 80% of members 530 to 571</title></circle><circle cx='178.2' cy='25.1' r='7' fill='transparent'><title>After 102 hours: 571 nm, half of members 540 to 571, 80% of members 533 to 571</title></circle><circle cx='182.4' cy='25.1' r='7' fill='transparent'><title>After 105 hours: 571 nm, half of members 555 to 571, 80% of members 535 to 571</title></circle><circle cx='186.5' cy='25.1' r='7' fill='transparent'><title>After 108 hours: 571 nm, half of members 568 to 571, 80% of members 549 to 571</title></circle><circle cx='190.7' cy='25.1' r='7' fill='transparent'><title>After 111 hours: 571 nm, half of members 571 to 571, 80% of members 564 to 571</title></circle><circle cx='194.9' cy='25.1' r='7' fill='transparent'><title>After 114 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='199.1' cy='25.1' r='7' fill='transparent'><title>After 117 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='203.3' cy='25.1' r='7' fill='transparent'><title>After 120 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='207.5' cy='25.1' r='7' fill='transparent'><title>After 123 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='211.6' cy='25.1' r='7' fill='transparent'><title>After 126 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='215.8' cy='25.1' r='7' fill='transparent'><title>After 129 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='220.0' cy='25.1' r='7' fill='transparent'><title>After 132 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle></svg></figure><figure><figcaption>16 to 22<small>Burning Palms</small></figcaption><svg viewBox='0 0 230 190' role='img' aria-label='Nautical miles made by hour, 16 to 22'><line x1='36' x2='220' y1='164.0' y2='164.0' stroke='var(--rule-faint)'/><text x='31' y='167.0' text-anchor='end'>0</text><line x1='36' x2='220' y1='139.7' y2='139.7' stroke='var(--rule-faint)'/><text x='31' y='142.7' text-anchor='end'>100</text><line x1='36' x2='220' y1='115.3' y2='115.3' stroke='var(--rule-faint)'/><text x='31' y='118.3' text-anchor='end'>200</text><line x1='36' x2='220' y1='91.0' y2='91.0' stroke='var(--rule-faint)'/><text x='31' y='94.0' text-anchor='end'>300</text><line x1='36' x2='220' y1='66.7' y2='66.7' stroke='var(--rule-faint)'/><text x='31' y='69.7' text-anchor='end'>400</text><line x1='36' x2='220' y1='42.3' y2='42.3' stroke='var(--rule-faint)'/><text x='31' y='45.3' text-anchor='end'>500</text><line x1='36' x2='220' y1='18.0' y2='18.0' stroke='var(--rule-faint)'/><text x='31' y='21.0' text-anchor='end'>600</text><text x='36.0' y='180' text-anchor='middle'>0</text><text x='69.5' y='180' text-anchor='middle'>24</text><text x='102.9' y='180' text-anchor='middle'>48</text><text x='136.4' y='180' text-anchor='middle'>72</text><text x='169.8' y='180' text-anchor='middle'>96</text><text x='203.3' y='180' text-anchor='middle'>120</text><polygon points='36.0,164.0 40.2,158.1 44.4,150.8 48.5,144.8 52.7,138.6 56.9,132.2 61.1,126.0 65.3,119.6 69.5,114.7 73.6,109.2 77.8,105.0 82.0,99.0 86.2,93.5 90.4,87.7 94.5,81.9 98.7,76.5 102.9,71.4 107.1,66.7 111.3,62.0 115.5,56.3 119.6,51.2 123.8,47.2 128.0,43.9 132.2,40.7 136.4,37.6 140.5,34.9 144.7,34.1 148.9,28.2 153.1,25.1 157.3,25.1 161.5,25.1 165.6,25.1 169.8,25.1 174.0,25.1 178.2,25.1 182.4,25.1 186.5,25.1 190.7,25.1 194.9,25.1 199.1,25.1 203.3,25.1 207.5,25.1 211.6,25.1 215.8,25.1 220.0,25.1 220.0,25.1 215.8,25.1 211.6,25.1 207.5,25.1 203.3,25.1 199.1,25.1 194.9,25.1 190.7,25.1 186.5,25.1 182.4,25.1 178.2,25.1 174.0,25.4 169.8,30.0 165.6,32.8 161.5,34.2 157.3,34.9 153.1,36.8 148.9,39.8 144.7,43.2 140.5,47.7 136.4,51.5 132.2,58.0 128.0,64.1 123.8,69.8 119.6,75.3 115.5,80.9 111.3,86.9 107.1,91.9 102.9,96.6 98.7,101.3 94.5,106.2 90.4,110.3 86.2,114.3 82.0,119.4 77.8,122.4 73.6,127.5 69.5,132.1 65.3,136.8 61.1,139.3 56.9,142.9 52.7,147.0 48.5,150.6 44.4,154.8 40.2,159.9 36.0,164.0' fill='var(--gain)' opacity='0.18'/><polygon points='36.0,164.0 40.2,158.5 44.4,151.6 48.5,145.9 52.7,140.3 56.9,134.5 61.1,128.5 65.3,123.1 69.5,118.1 73.6,113.3 77.8,108.7 82.0,104.4 86.2,99.0 90.4,93.0 94.5,87.2 98.7,82.1 102.9,76.5 107.1,71.7 111.3,66.0 115.5,60.8 119.6,56.0 123.8,51.4 128.0,47.6 132.2,45.0 136.4,40.1 140.5,36.3 144.7,34.2 148.9,32.7 153.1,28.2 157.3,25.1 161.5,25.1 165.6,25.1 169.8,25.1 174.0,25.1 178.2,25.1 182.4,25.1 186.5,25.1 190.7,25.1 194.9,25.1 199.1,25.1 203.3,25.1 207.5,25.1 211.6,25.1 215.8,25.1 220.0,25.1 220.0,25.1 215.8,25.1 211.6,25.1 207.5,25.1 203.3,25.1 199.1,25.1 194.9,25.1 190.7,25.1 186.5,25.1 182.4,25.1 178.2,25.1 174.0,25.1 169.8,25.1 165.6,27.5 161.5,30.9 157.3,34.2 153.1,34.7 148.9,36.2 144.7,40.1 140.5,44.4 136.4,49.1 132.2,53.5 128.0,57.6 123.8,63.2 119.6,68.5 115.5,74.0 111.3,79.7 107.1,85.5 102.9,91.5 98.7,98.0 94.5,102.9 90.4,107.4 86.2,111.5 82.0,115.1 77.8,119.0 73.6,124.2 69.5,128.8 65.3,133.5 61.1,137.5 56.9,141.4 52.7,145.6 48.5,149.6 44.4,154.4 40.2,159.5 36.0,164.0' fill='var(--gain)' opacity='0.32'/><polyline points='36.0,164.0 40.2,159.1 44.4,153.1 48.5,147.9 52.7,144.1 56.9,139.6 61.1,134.4 65.3,129.6 69.5,124.8 73.6,119.6 77.8,114.2 82.0,110.7 86.2,106.3 90.4,100.4 94.5,94.4 98.7,89.2 102.9,84.1 107.1,79.0 111.3,73.8 115.5,68.5 119.6,62.4 123.8,57.7 128.0,53.0 132.2,49.2 136.4,44.7 140.5,40.6 144.7,36.5 148.9,34.2 153.1,34.1 157.3,29.3 161.5,26.3 165.6,25.1 169.8,25.1 174.0,25.1 178.2,25.1 182.4,25.1 186.5,25.1 190.7,25.1 194.9,25.1 199.1,25.1 203.3,25.1 207.5,25.1 211.6,25.1 215.8,25.1 220.0,25.1' fill='none' stroke='var(--gain)' stroke-width='2'/><text x='216.0' y='17.1' text-anchor='end' fill='var(--ink)'>571 nm</text><circle cx='40.2' cy='159.1' r='7' fill='transparent'><title>After 3 hours: 20 nm, half of members 19 to 23, 80% of members 17 to 24</title></circle><circle cx='44.4' cy='153.1' r='7' fill='transparent'><title>After 6 hours: 45 nm, half of members 40 to 51, 80% of members 38 to 54</title></circle><circle cx='48.5' cy='147.9' r='7' fill='transparent'><title>After 9 hours: 66 nm, half of members 59 to 74, 80% of members 55 to 79</title></circle><circle cx='52.7' cy='144.1' r='7' fill='transparent'><title>After 12 hours: 82 nm, half of members 75 to 97, 80% of members 70 to 104</title></circle><circle cx='56.9' cy='139.6' r='7' fill='transparent'><title>After 15 hours: 100 nm, half of members 93 to 121, 80% of members 87 to 131</title></circle><circle cx='61.1' cy='134.4' r='7' fill='transparent'><title>After 18 hours: 122 nm, half of members 109 to 146, 80% of members 101 to 156</title></circle><circle cx='65.3' cy='129.6' r='7' fill='transparent'><title>After 21 hours: 142 nm, half of members 125 to 168, 80% of members 112 to 183</title></circle><circle cx='69.5' cy='124.8' r='7' fill='transparent'><title>After 24 hours: 161 nm, half of members 145 to 189, 80% of members 131 to 202</title></circle><circle cx='73.6' cy='119.6' r='7' fill='transparent'><title>After 27 hours: 182 nm, half of members 163 to 208, 80% of members 150 to 225</title></circle><circle cx='77.8' cy='114.2' r='7' fill='transparent'><title>After 30 hours: 205 nm, half of members 185 to 227, 80% of members 171 to 243</title></circle><circle cx='82.0' cy='110.7' r='7' fill='transparent'><title>After 33 hours: 219 nm, half of members 201 to 245, 80% of members 183 to 267</title></circle><circle cx='86.2' cy='106.3' r='7' fill='transparent'><title>After 36 hours: 237 nm, half of members 216 to 267, 80% of members 204 to 290</title></circle><circle cx='90.4' cy='100.4' r='7' fill='transparent'><title>After 39 hours: 262 nm, half of members 232 to 292, 80% of members 221 to 314</title></circle><circle cx='94.5' cy='94.4' r='7' fill='transparent'><title>After 42 hours: 286 nm, half of members 251 to 316, 80% of members 237 to 338</title></circle><circle cx='98.7' cy='89.2' r='7' fill='transparent'><title>After 45 hours: 307 nm, half of members 271 to 337, 80% of members 258 to 359</title></circle><circle cx='102.9' cy='84.1' r='7' fill='transparent'><title>After 48 hours: 329 nm, half of members 298 to 359, 80% of members 277 to 381</title></circle><circle cx='107.1' cy='79.0' r='7' fill='transparent'><title>After 51 hours: 349 nm, half of members 323 to 379, 80% of members 296 to 400</title></circle><circle cx='111.3' cy='73.8' r='7' fill='transparent'><title>After 54 hours: 371 nm, half of members 346 to 403, 80% of members 317 to 419</title></circle><circle cx='115.5' cy='68.5' r='7' fill='transparent'><title>After 57 hours: 392 nm, half of members 370 to 424, 80% of members 342 to 442</title></circle><circle cx='119.6' cy='62.4' r='7' fill='transparent'><title>After 60 hours: 417 nm, half of members 392 to 444, 80% of members 364 to 463</title></circle><circle cx='123.8' cy='57.7' r='7' fill='transparent'><title>After 63 hours: 437 nm, half of members 414 to 463, 80% of members 387 to 480</title></circle><circle cx='128.0' cy='53.0' r='7' fill='transparent'><title>After 66 hours: 456 nm, half of members 437 to 478, 80% of members 410 to 494</title></circle><circle cx='132.2' cy='49.2' r='7' fill='transparent'><title>After 69 hours: 472 nm, half of members 454 to 489, 80% of members 436 to 507</title></circle><circle cx='136.4' cy='44.7' r='7' fill='transparent'><title>After 72 hours: 490 nm, half of members 472 to 509, 80% of members 462 to 520</title></circle><circle cx='140.5' cy='40.6' r='7' fill='transparent'><title>After 75 hours: 507 nm, half of members 492 to 525, 80% of members 478 to 531</title></circle><circle cx='144.7' cy='36.5' r='7' fill='transparent'><title>After 78 hours: 524 nm, half of members 509 to 533, 80% of members 497 to 534</title></circle><circle cx='148.9' cy='34.2' r='7' fill='transparent'><title>After 81 hours: 533 nm, half of members 525 to 539, 80% of members 510 to 558</title></circle><circle cx='153.1' cy='34.1' r='7' fill='transparent'><title>After 84 hours: 534 nm, half of members 531 to 558, 80% of members 523 to 571</title></circle><circle cx='157.3' cy='29.3' r='7' fill='transparent'><title>After 87 hours: 553 nm, half of members 534 to 571, 80% of members 531 to 571</title></circle><circle cx='161.5' cy='26.3' r='7' fill='transparent'><title>After 90 hours: 566 nm, half of members 547 to 571, 80% of members 533 to 571</title></circle><circle cx='165.6' cy='25.1' r='7' fill='transparent'><title>After 93 hours: 571 nm, half of members 561 to 571, 80% of members 539 to 571</title></circle><circle cx='169.8' cy='25.1' r='7' fill='transparent'><title>After 96 hours: 571 nm, half of members 571 to 571, 80% of members 551 to 571</title></circle><circle cx='174.0' cy='25.1' r='7' fill='transparent'><title>After 99 hours: 571 nm, half of members 571 to 571, 80% of members 570 to 571</title></circle><circle cx='178.2' cy='25.1' r='7' fill='transparent'><title>After 102 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='182.4' cy='25.1' r='7' fill='transparent'><title>After 105 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='186.5' cy='25.1' r='7' fill='transparent'><title>After 108 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='190.7' cy='25.1' r='7' fill='transparent'><title>After 111 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='194.9' cy='25.1' r='7' fill='transparent'><title>After 114 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='199.1' cy='25.1' r='7' fill='transparent'><title>After 117 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='203.3' cy='25.1' r='7' fill='transparent'><title>After 120 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='207.5' cy='25.1' r='7' fill='transparent'><title>After 123 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='211.6' cy='25.1' r='7' fill='transparent'><title>After 126 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='215.8' cy='25.1' r='7' fill='transparent'><title>After 129 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='220.0' cy='25.1' r='7' fill='transparent'><title>After 132 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle></svg></figure><figure><figcaption>over 22 m<small>Wild Thing 100</small></figcaption><svg viewBox='0 0 230 190' role='img' aria-label='Nautical miles made by hour, over 22 m'><line x1='36' x2='220' y1='164.0' y2='164.0' stroke='var(--rule-faint)'/><text x='31' y='167.0' text-anchor='end'>0</text><line x1='36' x2='220' y1='139.7' y2='139.7' stroke='var(--rule-faint)'/><text x='31' y='142.7' text-anchor='end'>100</text><line x1='36' x2='220' y1='115.3' y2='115.3' stroke='var(--rule-faint)'/><text x='31' y='118.3' text-anchor='end'>200</text><line x1='36' x2='220' y1='91.0' y2='91.0' stroke='var(--rule-faint)'/><text x='31' y='94.0' text-anchor='end'>300</text><line x1='36' x2='220' y1='66.7' y2='66.7' stroke='var(--rule-faint)'/><text x='31' y='69.7' text-anchor='end'>400</text><line x1='36' x2='220' y1='42.3' y2='42.3' stroke='var(--rule-faint)'/><text x='31' y='45.3' text-anchor='end'>500</text><line x1='36' x2='220' y1='18.0' y2='18.0' stroke='var(--rule-faint)'/><text x='31' y='21.0' text-anchor='end'>600</text><text x='36.0' y='180' text-anchor='middle'>0</text><text x='69.5' y='180' text-anchor='middle'>24</text><text x='102.9' y='180' text-anchor='middle'>48</text><text x='136.4' y='180' text-anchor='middle'>72</text><text x='169.8' y='180' text-anchor='middle'>96</text><text x='203.3' y='180' text-anchor='middle'>120</text><polygon points='36.0,164.0 40.2,152.6 44.4,140.2 48.5,126.3 52.7,113.1 56.9,102.4 61.1,92.3 65.3,82.9 69.5,71.9 73.6,61.4 77.8,50.1 82.0,41.7 86.2,35.1 90.4,34.4 94.5,26.9 98.7,25.1 102.9,25.1 107.1,25.1 111.3,25.1 115.5,25.1 119.6,25.1 123.8,25.1 128.0,25.1 132.2,25.1 136.4,25.1 140.5,25.1 144.7,25.1 148.9,25.1 153.1,25.1 157.3,25.1 161.5,25.1 165.6,25.1 169.8,25.1 174.0,25.1 178.2,25.1 182.4,25.1 186.5,25.1 190.7,25.1 194.9,25.1 199.1,25.1 203.3,25.1 207.5,25.1 211.6,25.1 215.8,25.1 220.0,25.1 220.0,25.1 215.8,25.1 211.6,25.1 207.5,25.1 203.3,25.1 199.1,25.1 194.9,25.1 190.7,25.1 186.5,25.1 182.4,25.1 178.2,25.1 174.0,25.1 169.8,25.1 165.6,25.1 161.5,25.1 157.3,25.1 153.1,25.1 148.9,25.1 144.7,25.1 140.5,25.1 136.4,25.1 132.2,25.1 128.0,25.1 123.8,25.1 119.6,25.3 115.5,28.9 111.3,34.6 107.1,35.8 102.9,41.6 98.7,48.2 94.5,55.0 90.4,62.8 86.2,70.6 82.0,79.8 77.8,88.5 73.6,97.0 69.5,104.4 65.3,111.7 61.1,119.8 56.9,127.9 52.7,134.8 48.5,142.1 44.4,149.1 40.2,156.7 36.0,164.0' fill='var(--gain)' opacity='0.18'/><polygon points='36.0,164.0 40.2,153.9 44.4,142.8 48.5,130.9 52.7,118.3 56.9,109.7 61.1,100.8 65.3,91.4 69.5,81.0 73.6,70.0 77.8,59.8 82.0,51.3 86.2,44.2 90.4,37.5 94.5,34.2 98.7,29.4 102.9,25.1 107.1,25.1 111.3,25.1 115.5,25.1 119.6,25.1 123.8,25.1 128.0,25.1 132.2,25.1 136.4,25.1 140.5,25.1 144.7,25.1 148.9,25.1 153.1,25.1 157.3,25.1 161.5,25.1 165.6,25.1 169.8,25.1 174.0,25.1 178.2,25.1 182.4,25.1 186.5,25.1 190.7,25.1 194.9,25.1 199.1,25.1 203.3,25.1 207.5,25.1 211.6,25.1 215.8,25.1 220.0,25.1 220.0,25.1 215.8,25.1 211.6,25.1 207.5,25.1 203.3,25.1 199.1,25.1 194.9,25.1 190.7,25.1 186.5,25.1 182.4,25.1 178.2,25.1 174.0,25.1 169.8,25.1 165.6,25.1 161.5,25.1 157.3,25.1 153.1,25.1 148.9,25.1 144.7,25.1 140.5,25.1 136.4,25.1 132.2,25.1 128.0,25.1 123.8,25.1 119.6,25.1 115.5,25.1 111.3,30.9 107.1,34.7 102.9,38.4 98.7,44.7 94.5,51.1 90.4,59.1 86.2,67.9 82.0,76.1 77.8,83.8 73.6,91.5 69.5,99.9 65.3,108.2 61.1,116.4 56.9,124.2 52.7,132.1 48.5,140.2 44.4,147.8 40.2,156.2 36.0,164.0' fill='var(--gain)' opacity='0.32'/><polyline points='36.0,164.0 40.2,155.2 44.4,144.8 48.5,135.5 52.7,124.6 56.9,115.9 61.1,108.8 65.3,101.0 69.5,93.1 73.6,83.1 77.8,72.6 82.0,62.0 86.2,52.8 90.4,45.8 94.5,40.0 98.7,35.5 102.9,34.1 107.1,26.7 111.3,25.1 115.5,25.1 119.6,25.1 123.8,25.1 128.0,25.1 132.2,25.1 136.4,25.1 140.5,25.1 144.7,25.1 148.9,25.1 153.1,25.1 157.3,25.1 161.5,25.1 165.6,25.1 169.8,25.1 174.0,25.1 178.2,25.1 182.4,25.1 186.5,25.1 190.7,25.1 194.9,25.1 199.1,25.1 203.3,25.1 207.5,25.1 211.6,25.1 215.8,25.1 220.0,25.1' fill='none' stroke='var(--gain)' stroke-width='2'/><text x='216.0' y='17.1' text-anchor='end' fill='var(--ink)'>571 nm</text><circle cx='40.2' cy='155.2' r='7' fill='transparent'><title>After 3 hours: 36 nm, half of members 32 to 42, 80% of members 30 to 47</title></circle><circle cx='44.4' cy='144.8' r='7' fill='transparent'><title>After 6 hours: 79 nm, half of members 67 to 87, 80% of members 61 to 98</title></circle><circle cx='48.5' cy='135.5' r='7' fill='transparent'><title>After 9 hours: 117 nm, half of members 98 to 136, 80% of members 90 to 155</title></circle><circle cx='52.7' cy='124.6' r='7' fill='transparent'><title>After 12 hours: 162 nm, half of members 131 to 188, 80% of members 120 to 209</title></circle><circle cx='56.9' cy='115.9' r='7' fill='transparent'><title>After 15 hours: 198 nm, half of members 164 to 223, 80% of members 148 to 253</title></circle><circle cx='61.1' cy='108.8' r='7' fill='transparent'><title>After 18 hours: 227 nm, half of members 196 to 260, 80% of members 182 to 295</title></circle><circle cx='65.3' cy='101.0' r='7' fill='transparent'><title>After 21 hours: 259 nm, half of members 229 to 298, 80% of members 215 to 333</title></circle><circle cx='69.5' cy='93.1' r='7' fill='transparent'><title>After 24 hours: 291 nm, half of members 264 to 341, 80% of members 245 to 378</title></circle><circle cx='73.6' cy='83.1' r='7' fill='transparent'><title>After 27 hours: 333 nm, half of members 298 to 386, 80% of members 275 to 421</title></circle><circle cx='77.8' cy='72.6' r='7' fill='transparent'><title>After 30 hours: 376 nm, half of members 330 to 428, 80% of members 310 to 468</title></circle><circle cx='82.0' cy='62.0' r='7' fill='transparent'><title>After 33 hours: 419 nm, half of members 361 to 463, 80% of members 346 to 502</title></circle><circle cx='86.2' cy='52.8' r='7' fill='transparent'><title>After 36 hours: 457 nm, half of members 395 to 492, 80% of members 384 to 530</title></circle><circle cx='90.4' cy='45.8' r='7' fill='transparent'><title>After 39 hours: 486 nm, half of members 431 to 520, 80% of members 416 to 533</title></circle><circle cx='94.5' cy='40.0' r='7' fill='transparent'><title>After 42 hours: 509 nm, half of members 464 to 534, 80% of members 448 to 563</title></circle><circle cx='98.7' cy='35.5' r='7' fill='transparent'><title>After 45 hours: 528 nm, half of members 490 to 553, 80% of members 476 to 571</title></circle><circle cx='102.9' cy='34.1' r='7' fill='transparent'><title>After 48 hours: 534 nm, half of members 516 to 571, 80% of members 503 to 571</title></circle><circle cx='107.1' cy='26.7' r='7' fill='transparent'><title>After 51 hours: 564 nm, half of members 531 to 571, 80% of members 527 to 571</title></circle><circle cx='111.3' cy='25.1' r='7' fill='transparent'><title>After 54 hours: 571 nm, half of members 547 to 571, 80% of members 532 to 571</title></circle><circle cx='115.5' cy='25.1' r='7' fill='transparent'><title>After 57 hours: 571 nm, half of members 571 to 571, 80% of members 555 to 571</title></circle><circle cx='119.6' cy='25.1' r='7' fill='transparent'><title>After 60 hours: 571 nm, half of members 571 to 571, 80% of members 570 to 571</title></circle><circle cx='123.8' cy='25.1' r='7' fill='transparent'><title>After 63 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='128.0' cy='25.1' r='7' fill='transparent'><title>After 66 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='132.2' cy='25.1' r='7' fill='transparent'><title>After 69 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='136.4' cy='25.1' r='7' fill='transparent'><title>After 72 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='140.5' cy='25.1' r='7' fill='transparent'><title>After 75 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='144.7' cy='25.1' r='7' fill='transparent'><title>After 78 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='148.9' cy='25.1' r='7' fill='transparent'><title>After 81 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='153.1' cy='25.1' r='7' fill='transparent'><title>After 84 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='157.3' cy='25.1' r='7' fill='transparent'><title>After 87 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='161.5' cy='25.1' r='7' fill='transparent'><title>After 90 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='165.6' cy='25.1' r='7' fill='transparent'><title>After 93 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='169.8' cy='25.1' r='7' fill='transparent'><title>After 96 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='174.0' cy='25.1' r='7' fill='transparent'><title>After 99 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='178.2' cy='25.1' r='7' fill='transparent'><title>After 102 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='182.4' cy='25.1' r='7' fill='transparent'><title>After 105 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='186.5' cy='25.1' r='7' fill='transparent'><title>After 108 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='190.7' cy='25.1' r='7' fill='transparent'><title>After 111 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='194.9' cy='25.1' r='7' fill='transparent'><title>After 114 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='199.1' cy='25.1' r='7' fill='transparent'><title>After 117 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='203.3' cy='25.1' r='7' fill='transparent'><title>After 120 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='207.5' cy='25.1' r='7' fill='transparent'><title>After 123 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='211.6' cy='25.1' r='7' fill='transparent'><title>After 126 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='215.8' cy='25.1' r='7' fill='transparent'><title>After 129 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle><circle cx='220.0' cy='25.1' r='7' fill='transparent'><title>After 132 hours: 571 nm, half of members 571 to 571, 80% of members 571 to 571</title></circle></svg></figure></div>
+</section>
+<section class="panel">
+  <div class="panel-head"><h2>Method</h2></div>
+  <p class="formula">boat speed = polar speed &times; fleet factor</p>
+  <table class="plain terms"><tbody>
+  <tr><th>polar speed</th><td>Polar's speed for the forecast wind strength and angle</td></tr>
+  <tr><th>fleet factor</th><td>Share of polar speed that past fleets achieved at that wind strength and angle</td></tr>
+  </tbody></table>
+  <p class="hint">Each boat is sailed along the straight line between the marks, with no current and no manoeuvres.
+  The forecast grid is 50 km.</p>
+</section>
+</main></body></html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fastnet 2025: about</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@400;500;600&amp;display=swap">
+<style>/* The Analysis page, the Guide, the front page and the forecast page. The colours, type and cards are the race
+ * page's (static/race.html). Every colour is a custom property, and the dark values are chosen steps. */
+
+:root {
+  color-scheme: light;
+  --font-display: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ink: #16191d;
+  --ink-soft: #59616b;
+  --ink-faint: #8a94a3;
+  --rule: #cfd4d9;
+  --rule-faint: #e9edf2;
+  --paper: #ffffff;
+  --card: #ffffff;
+  --accent: #1b3f6b;
+  --highlight: #fff4cf;
+
+  /* Fleet groups: three hues that stay apart for every kind of colour
+   * vision, plus grey for everything else. */
+  --g0: #257de0;
+  --g1: #f47230;
+  --g2: #00b894;
+  --g-other: #8c8c8c;
+  --up: #006c10;
+  --down: #c5302a;
+  /* gaining and losing: the two poles of one scale */
+  --gain: #257de0;
+  --loss: #dc3c3d;
+  --sail-0: #0e366b;
+  --sail-1: #5f84b8;
+  --sail-2: #c5d3e6;
+
+  --space-1: 0.4rem;
+  --space-2: 0.75rem;
+  --space-3: 1.25rem;
+  --space-4: 2rem;
+}
+
+/* Dark colours: by the device's setting unless the reader chose light, or by the reader's choice of dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    color-scheme: dark;
+    --ink: #eceef0;
+    --ink-soft: #a3abb4;
+    --ink-faint: #7d8896;
+    --rule: #3a4148;
+    --rule-faint: #242c35;
+    --paper: #14171a;
+    --card: #14171a;
+    --accent: #7da7d9;
+    --highlight: #3a3420;
+    --g0: #338ced;
+    --g1: #e76624;
+    --g2: #00a888;
+    --g-other: #8a8a8a;
+    --up: #53c556;
+    --down: #eb6263;
+    --gain: #338ced;
+    --loss: #eb6263;
+    --sail-0: #b7d3f7;
+    --sail-1: #5f8fd0;
+    --sail-2: #2c4a73;
+  }
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --ink: #eceef0;
+  --ink-soft: #a3abb4;
+  --ink-faint: #7d8896;
+  --rule: #3a4148;
+  --rule-faint: #242c35;
+  --paper: #14171a;
+  --card: #14171a;
+  --accent: #7da7d9;
+  --highlight: #3a3420;
+  --g0: #338ced;
+  --g1: #e76624;
+  --g2: #00a888;
+  --g-other: #8a8a8a;
+  --up: #53c556;
+  --down: #eb6263;
+  --gain: #338ced;
+  --loss: #eb6263;
+  --sail-0: #b7d3f7;
+  --sail-1: #5f8fd0;
+  --sail-2: #2c4a73;
+}
+:root[data-theme=light] { color-scheme: light; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { background: var(--paper); }
+a { color: var(--accent); }
+
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 0 auto;
+  padding: 12px 12px 3rem;
+  color: var(--ink);
+  max-width: 1280px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- header ---------- */
+
+header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "title status" "state state";
+  row-gap: 6px;
+  column-gap: var(--space-3);
+  align-items: baseline;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--paper);
+  padding-top: var(--space-2);
+}
+header h1 {
+  grid-area: title;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 24px;
+  line-height: 1.2;
+}
+#status {
+  grid-area: status;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+}
+#status .live {
+  background: var(--down);
+  color: #fff;
+  padding: 1px 6px;
+  margin-right: 0.5em;
+  font-weight: 600;
+}
+
+.site-nav { grid-area: status; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 8px; }
+.theme { font: inherit; font-size: 14px; color: var(--ink-soft); background: none; border: 0; padding: 4px 6px; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; white-space: nowrap; min-height: 0; }
+#state { grid-area: state; margin: 0; color: var(--ink-soft); font-size: 12.5px; }
+#state:empty { display: none; }
+.page-nav { grid-area: nav; font-size: 0.88rem; }
+.page-nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  margin-right: 1.5rem;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+.page-nav a:hover { color: var(--ink); border-bottom-color: var(--rule); }
+.page-nav a.on { color: var(--ink); border-bottom-color: var(--accent); font-weight: 500; }
+
+.header-controls {
+  grid-area: ctrl;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+.header-controls label { font-weight: 500; color: var(--ink); }
+.header-controls .ctl { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 500; color: var(--ink); }
+.header-controls .ctl[hidden], .header-controls label[hidden] { display: none; }
+.clear { font: inherit; line-height: 1; padding: 4px 9px; color: var(--ink); background: var(--card); border: 1px solid var(--rule); cursor: pointer; }
+.clear[hidden] { display: none; }
+.more { font: inherit; font-size: 0.8rem; margin: 0.3rem 0 0 0.3rem; padding: 4px 10px; color: var(--ink); background: var(--card); border: 1px solid var(--rule); cursor: pointer; }
+select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 0.25rem 0.5rem;
+  margin-left: 0.4rem;
+  max-width: 17rem;
+}
+.timebar { display: flex; align-items: center; gap: var(--space-2); flex: 1 1 26rem; min-width: 0; }
+.timebar input[type=range] { flex: 1; min-width: 8rem; accent-color: var(--accent); }
+#clock { white-space: nowrap; color: var(--ink); min-width: 15rem; }
+#clock small { color: var(--ink-faint); font-size: inherit; margin-left: 0.6em; }
+button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+}
+button:hover { border-color: var(--ink-faint); }
+#play { width: 2.2rem; }
+
+.card { padding: var(--space-3); border-right: 1px solid var(--rule); min-width: 0; }
+.card:last-child { border-right: none; }
+.card .label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+.card .value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.card .sub { display: block; margin-top: 0.3rem; font-size: 0.8rem; color: var(--ink-soft); }
+@media (max-width: 800px) {
+
+  .card { border-bottom: 1px solid var(--rule); }
+}
+
+/* ---------- panels ---------- */
+
+section { margin-bottom: var(--space-4); }
+.panel { border-top: 1px solid var(--rule); padding: 12px 0; margin-bottom: 12px; min-width: 0; }
+.panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2); margin-bottom: var(--space-2); }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: 16px; margin: 0; }
+h2 small { font-family: var(--font-body); font-size: 0.8rem; color: var(--ink-soft); font-weight: 400; margin-left: 0.6em; letter-spacing: 0; }
+.hint a { color: var(--accent); white-space: nowrap; }
+.guide h3 { font-weight: 700; font-size: 13.5px; margin: 12px 0 2px; }
+.guide h4 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); font-weight: 500; margin: var(--space-4) 0 0; }
+.guide p { margin: 0 0 0.4rem; max-width: 46rem; }
+.guide ul { margin: 0 0 0.6rem; padding-left: 1.2rem; max-width: 46rem; }
+.guide li { margin-bottom: 0.2rem; }
+.formula { font-family: var(--font-display); font-weight: 500; font-size: 0.98rem; color: var(--ink); margin: 0.15rem 0; }
+.guide dl { display: grid; grid-template-columns: 9.5rem minmax(0, 36rem); gap: 0.25rem var(--space-3); margin: 0 0 var(--space-2); font-size: 0.88rem; }
+.guide dt { color: var(--ink); font-weight: 600; font-size: 12.5px; padding-top: 0.1em; }
+.guide dd { margin: 0; color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .clear { min-width: 44px; min-height: 44px; }
+  .more { min-height: 44px; }
+  #boat-control label, #filter-control label { flex: 0 0 auto; } .guide dl { grid-template-columns: 1fr; gap: 0 0; } .guide dd { margin-bottom: 0.5rem; } }
+.hint { color: var(--ink-soft); font-size: 12.5px; margin: 0 0 var(--space-2); max-width: 62rem; }
+.tab-note { font-size: 0.9rem; margin-bottom: var(--space-3); }
+
+#map { height: 600px; background: var(--rule-faint); isolation: isolate; }  /* keeps the map's buttons under the fixed header */
+.plot { height: 620px; }
+.plot.short { height: 440px; }
+.plot.low { height: 340px; }
+.plot.mid { height: 540px; }
+
+.plot[hidden] { display: none; }
+
+.scroll { max-height: 600px; overflow: auto; }
+.scroll.tall { max-height: 70vh; }
+
+.seg { display: inline-flex; }
+.seg button { border-radius: 0; margin-left: -1px; font-size: 0.8rem; color: var(--ink-soft); }
+.seg button:first-child { margin-left: 0; }
+.seg button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); position: relative; }
+
+/* ---------- legends ---------- */
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.78rem; color: var(--ink-soft); margin: var(--space-2) 0; align-items: center; }
+.legend .key { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+.legend .stroke { width: 16px; height: 2px; display: inline-block; }
+.legend .ramp { display: inline-flex; }
+.legend .mark { color: var(--ink); font-size: 0.95rem; line-height: 1; }
+.legend .ramp i { width: 18px; height: 8px; display: inline-block; }
+
+/* ---------- tables ---------- */
+
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td { padding: 0.38rem 0.5rem; text-align: left; border-bottom: 1px solid var(--rule-faint); white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+th {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  font-weight: 500;
+  border-bottom: 1px solid var(--rule);
+  z-index: 1;
+}
+th.num, td.num { text-align: right; }
+
+#boats th[data-key=speed] { white-space: normal; min-width: 7rem; }
+td.speed { white-space: nowrap; }
+td.speed .figure { display: inline-block; min-width: 2.6rem; }
+td.speed .mark { display: inline-block; width: 1.9rem; text-align: left; font-size: 0.72rem; color: var(--ink-faint); }
+td.design { max-width: 9.5rem; overflow: hidden; text-overflow: ellipsis; }
+#boats td.name { max-width: 17rem; }
+td.speed .range { display: inline-block; position: relative; width: 4.5rem; height: 0.9rem; margin-right: 0.6rem; vertical-align: middle; border-left: 1px solid var(--rule-faint); border-right: 1px solid var(--rule-faint); background: linear-gradient(var(--rule), var(--rule)) 50% 0 / 1px 100% no-repeat; }
+td.speed .range i { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--ink-faint); }
+td.speed .range b { position: absolute; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--ink); }
+
+th.sorted { color: var(--ink); background: var(--highlight); }
+tbody tr { cursor: pointer; }
+tbody tr:hover td { background: var(--rule-faint); }
+tbody tr.picked td { background: var(--highlight); }
+table.plain tbody tr { cursor: default; }
+table.plain td { white-space: normal; }
+td.name { max-width: 15rem; overflow: hidden; text-overflow: ellipsis; }
+.standings td.name { max-width: 11.5rem; }
+
+td .tag { font-size: 0.72rem; color: var(--ink-faint); margin-left: 0.5em; }
+
+.done { color: var(--up); font-weight: 500; }
+
+/* ---------- method ---------- */
+
+.method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: var(--space-3) var(--space-4); margin-top: var(--space-2); }
+.method-grid h3 { font-size: 12.5px; color: var(--ink); font-weight: 600; margin: 0 0 2px; }
+.method-grid p { margin: 0; font-size: 0.86rem; color: var(--ink-soft); }
+.built { color: var(--ink-faint); font-size: 0.75rem; }
+.race-list { list-style: none; padding: 0; }
+.race-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--rule-faint); }
+.race-list a { color: var(--accent); text-decoration: none; font-size: 1.05rem; }
+.race-list a:hover { text-decoration: underline; }
+
+/* ---------- keyboard and motion ---------- */
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.panel-head .ctl { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 0.82rem; font-weight: 500; }
+button:disabled { color: var(--ink-faint); cursor: default; }
+
+/* ---------- phones ---------- */
+
+@media (max-width: 640px) {
+  body { padding: var(--space-2) var(--space-2) 2rem; }
+  header { position: static; }
+  header h1 { font-size: 19px; }
+  #status { white-space: normal; font-size: 0.72rem; }
+  .page-nav { display: flex; flex-wrap: wrap; }
+  .page-nav a { margin-right: 0; padding: 0.7rem 0.75rem 0.6rem; font-size: 0.95rem; }
+  .header-controls { gap: var(--space-2); }
+  .header-controls label, .header-controls .ctl { flex: 1 1 100%; display: flex; justify-content: space-between; align-items: center; }
+  select { flex: 1 1 0; width: 0; min-width: 0; max-width: none; min-height: 44px; }
+  button:not(.theme) { min-height: 44px; padding: 0.4rem 0.9rem; }
+  .seg button { font-size: 0.9rem; }
+  #play { width: 3rem; }
+  .timebar { flex: 1 1 100%; flex-wrap: wrap; }
+  .timebar input[type=range] { min-height: 44px; }
+  #clock { min-width: 0; flex: 1 1 100%; white-space: normal; }
+  .header-controls input[type=checkbox], .panel input[type=checkbox] { width: 1.3rem; height: 1.3rem; vertical-align: middle; }
+  .panel { padding: var(--space-3) 0; }
+  #map { height: 400px; }
+  .plot { height: 440px; }
+  .plot.short { height: 360px; }
+  .plot.low { height: 300px; }
+  .plot.mid { height: 460px; }
+  .hint { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; cursor: pointer; }
+  .hint.open { display: block; }
+
+  #board td, #board th, #boats td, #boats th { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+  #tab-guide table, #tab-method table, table.plain { display: block; overflow-x: auto; }
+  #tab-guide svg, #tab-method svg { max-width: 100%; height: auto; }
+}
+
+/* Tidal gates: one strip of the race a gate */
+#gates { display: grid; grid-template-columns: max-content 1fr max-content; gap: 0.6rem 0.75rem; align-items: center; font-size: 0.85rem; }
+
+#gates .state { color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#gates .days { grid-column: 2; position: relative; height: 1.1rem; font-size: 0.7rem; color: var(--ink-faint); }
+#gates .days span { position: absolute; border-left: 1px solid var(--rule); padding-left: 3px; white-space: nowrap; }
+.gates { display: grid; grid-template-columns: max-content 1fr max-content; gap: 0.6rem 0.75rem; align-items: center; font-size: 0.85rem; }
+
+.gates .state { color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gates .days { grid-column: 2; position: relative; height: 1.1rem; font-size: 0.7rem; color: var(--ink-faint); }
+.gates .days span { position: absolute; border-left: 1px solid var(--rule); padding-left: 3px; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  #gates { grid-template-columns: 1fr max-content; }
+  #gates .strip, #gates .days { grid-column: 1 / -1; }
+  .gates { grid-template-columns: 1fr; gap: 0.3rem; }
+  .gates .strip, .gates .days { grid-column: 1; }
+  .gates .state { white-space: normal; margin-bottom: 0.6rem; }
+}
+
+/* ---------- a page of text: the About page ---------- */
+
+main > section { border-top: 1px solid var(--rule); padding: 12px 0; margin-bottom: 12px; font-size: 15px; }
+/* the page opens with the site's rule and tab */
+main { position: relative; border-top: 2px solid var(--accent); padding-top: 14px; }
+main::before { content: ''; position: absolute; left: 0; top: -2px; width: 34px; height: 7px; background: var(--accent); }
+main > section:first-child { border-top: 0; padding-top: 0; }
+main > section > h2 { margin-bottom: 6px; }
+
+body { max-width: 760px; }
+</style></head><body>
+<header>
+  <h1>Fastnet 2025</h1>
+  <nav class="site-nav" aria-label="Site"><a class="theme" href="../">Index</a><a class="theme" href="./">Main</a><button class="theme" id="theme" type="button"></button><script>
+(function () {
+  var root = document.documentElement, button = document.getElementById('theme'), choice = 'auto';
+  try { choice = localStorage.getItem('theme') || 'auto'; } catch (e) {}
+  function apply() {
+    if (choice === 'auto') delete root.dataset.theme; else root.dataset.theme = choice;
+    // a sun for light, a moon for dark and both for the device's setting, as text glyphs
+    button.textContent = {auto: '☀︎/☾︎', light: '☀︎', dark: '☾︎'}[choice];
+    button.title = {auto: 'Follow System Settings', light: 'Light Mode', dark: 'Dark Mode'}[choice];
+    button.setAttribute('aria-label', button.title);
+  }
+  apply();
+  button.addEventListener('click', function () {
+    choice = choice === 'auto' ? 'light' : choice === 'light' ? 'dark' : 'auto';
+    try { localStorage.setItem('theme', choice); } catch (e) {}
+    apply();
+    if (window.__race) window.dispatchEvent(new Event('themechange'));
+  });
+})();
+</script></nav>
+  <p id="state"></p>
+</header>
+<main>
+<section class="guide">
+  <h2>Methodology</h2>
+  <p>This site provides descriptive views and some basic predictive modelling from a small sample of races. It is (I think) useful context for unpredictable racing, but not a reliable picture of the future.</p>
+  <p>Standings and corrected times come from tracker fixes and published handicaps.</p>
+  <p>The wind ahead, the tidal gate estimates and the forecast page read a polar at the model's wind. Weather models
+  can misplace a wind change by a couple of hours, the Hobart current is a daily mean, and flat-water polars
+  are rescaled to observed boatspeed under similar conditions.</p>
+  <p>Projections and chances extend a boat's pace so far to the finish.</p>
+  <p>If you have proprietary data and want to see the model on it (commercial-in-confidence),
+  <a href="mailto:955c7a00-354b-4572-936e-9bf38761d83f@simplelogin.com">do get in touch</a>. And if you found this
+  useful, consider <a href="https://buymeacoffee.com/tjhawko" rel="noopener">buying me a coffee</a>.</p>
+</section>
+
+<section>
+  <h2>Definitions</h2>
+  <div class="method-grid"><div><h3>Distance to the finish</h3><p>Measured along the course by the tracker</p></div><div><h3>Projected</h3><p>An estimate of a time at the finish for a boat still racing</p></div><div><h3>Standings</h3><p>corrected time = projected time at the finish &times; handicap</p><p>projected time = time so far &divide; share so far</p></div><div><h3>Chance of winning a division</h3><p>simulated finish = time so far + projected time left &times; error</p><p>projected time left = time so far &times; (1 &minus; share so far) &divide; share so far</p></div><div><h3>Tidal gates</h3><p>stream along the course = east part &times; sin(bearing) + north part &times; cos(bearing)</p><p>speed to the gate = polar speed in the wind on the way &times; share of polar speed made through the water since the start + stream along the course</p></div></div>
+</section>
+<section>
+  <h2>Data</h2>
+  <div class="method-grid"><div><h3>Positions</h3><p>Tracker fixes, reduced to the time each boat first came within each 10 nm of the finish. Classes start at different times.</p></div><div><h3>Wind</h3><p>ECMWF 9 km model, hourly. The map shows the ECMWF ERA5 reanalysis. Arrows point downwind.</p></div><div><h3>Tidal stream</h3><p>Copernicus Marine north-west shelf model, hourly, on a 1.5 km grid from 2025 and 7 km before. Arrows point downstream.</p></div><div><h3>Handicap</h3><p>IRC time correction factor from the race results. Classes without a handicap are left out of corrected time and of the median.</p></div><div><h3>Retirements</h3><p>A retired boat is shown where she first stopped for a long period, or at her closest point to the finish.</p></div></div>
+</section>
+<section>
+  <h2>Polars</h2>
+  <p class="hint">A boat with an IRC handicap uses the fleet's average polar scaled to her handicap. Any other boat
+  uses the polar listed.</p>
+  <table class="plain">
+    <thead><tr><th>Polar</th><th class="num">Boats</th><th class="num">Typical speed</th><th>What it is</th></tr></thead>
+    <tbody><tr><td>Own polar</td><td class='num'>114</td><td class='num'>94%</td><td>The boat's ORC certificate, or a polar researched for her.</td></tr><tr><td>Sister ship polar</td><td class='num'>211</td><td class='num'>95%</td><td>Certificate of another boat of the same design.</td></tr><tr><td>Estimated polar</td><td class='num'>107</td><td class='num'>96%</td><td>Derived from length and displacement.</td></tr><tr><td>No polar</td><td class='num'>8</td><td class='num'>&ndash;</td><td>No comparison.</td></tr></tbody>
+  </table>
+</section>
+<p class="built">Built Sat 19 Dec 00:07 GMT</p>
+</main></body></html>
