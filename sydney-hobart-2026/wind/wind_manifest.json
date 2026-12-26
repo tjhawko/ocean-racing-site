@@ -1,0 +1,610 @@
+{
+  "race_start": "2026-12-26T02:00:00+00:00",
+  "lat_bounds": [
+    -44.38,
+    -33.34459
+  ],
+  "lon_bounds": [
+    146.33,
+    153.8397167819925
+  ],
+  "spatial_resolution_deg": 0.25,
+  "time_step_hours": 1,
+  "files": [
+    {
+      "elapsed_hours": -1,
+      "filename": "wind_-1.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 0,
+      "filename": "wind_0.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 1,
+      "filename": "wind_1.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 2,
+      "filename": "wind_2.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 3,
+      "filename": "wind_3.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 4,
+      "filename": "wind_4.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 5,
+      "filename": "wind_5.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 6,
+      "filename": "wind_6.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 7,
+      "filename": "wind_7.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 8,
+      "filename": "wind_8.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 9,
+      "filename": "wind_9.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 10,
+      "filename": "wind_10.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 11,
+      "filename": "wind_11.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 12,
+      "filename": "wind_12.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 13,
+      "filename": "wind_13.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 14,
+      "filename": "wind_14.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 15,
+      "filename": "wind_15.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 16,
+      "filename": "wind_16.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 17,
+      "filename": "wind_17.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 18,
+      "filename": "wind_18.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 19,
+      "filename": "wind_19.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 20,
+      "filename": "wind_20.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 21,
+      "filename": "wind_21.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 22,
+      "filename": "wind_22.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 23,
+      "filename": "wind_23.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 24,
+      "filename": "wind_24.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 25,
+      "filename": "wind_25.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 26,
+      "filename": "wind_26.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 27,
+      "filename": "wind_27.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 28,
+      "filename": "wind_28.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 29,
+      "filename": "wind_29.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 30,
+      "filename": "wind_30.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 31,
+      "filename": "wind_31.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 32,
+      "filename": "wind_32.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 33,
+      "filename": "wind_33.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 34,
+      "filename": "wind_34.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 35,
+      "filename": "wind_35.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 36,
+      "filename": "wind_36.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 37,
+      "filename": "wind_37.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 38,
+      "filename": "wind_38.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 39,
+      "filename": "wind_39.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 40,
+      "filename": "wind_40.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 41,
+      "filename": "wind_41.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 42,
+      "filename": "wind_42.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 43,
+      "filename": "wind_43.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 44,
+      "filename": "wind_44.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 45,
+      "filename": "wind_45.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 46,
+      "filename": "wind_46.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 47,
+      "filename": "wind_47.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 48,
+      "filename": "wind_48.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 49,
+      "filename": "wind_49.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 50,
+      "filename": "wind_50.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 51,
+      "filename": "wind_51.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 52,
+      "filename": "wind_52.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 53,
+      "filename": "wind_53.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 54,
+      "filename": "wind_54.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 55,
+      "filename": "wind_55.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 56,
+      "filename": "wind_56.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 57,
+      "filename": "wind_57.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 58,
+      "filename": "wind_58.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 59,
+      "filename": "wind_59.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 60,
+      "filename": "wind_60.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 61,
+      "filename": "wind_61.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 62,
+      "filename": "wind_62.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 63,
+      "filename": "wind_63.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 64,
+      "filename": "wind_64.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 65,
+      "filename": "wind_65.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 66,
+      "filename": "wind_66.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 67,
+      "filename": "wind_67.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 68,
+      "filename": "wind_68.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 69,
+      "filename": "wind_69.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 70,
+      "filename": "wind_70.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 71,
+      "filename": "wind_71.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 72,
+      "filename": "wind_72.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 73,
+      "filename": "wind_73.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 74,
+      "filename": "wind_74.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 75,
+      "filename": "wind_75.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 76,
+      "filename": "wind_76.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 77,
+      "filename": "wind_77.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 78,
+      "filename": "wind_78.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 79,
+      "filename": "wind_79.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 80,
+      "filename": "wind_80.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 81,
+      "filename": "wind_81.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 82,
+      "filename": "wind_82.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 83,
+      "filename": "wind_83.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 84,
+      "filename": "wind_84.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 85,
+      "filename": "wind_85.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 86,
+      "filename": "wind_86.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 87,
+      "filename": "wind_87.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 88,
+      "filename": "wind_88.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 89,
+      "filename": "wind_89.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 90,
+      "filename": "wind_90.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 91,
+      "filename": "wind_91.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 92,
+      "filename": "wind_92.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 93,
+      "filename": "wind_93.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 94,
+      "filename": "wind_94.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 95,
+      "filename": "wind_95.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 96,
+      "filename": "wind_96.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 97,
+      "filename": "wind_97.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 98,
+      "filename": "wind_98.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 99,
+      "filename": "wind_99.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 100,
+      "filename": "wind_100.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 101,
+      "filename": "wind_101.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 102,
+      "filename": "wind_102.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 103,
+      "filename": "wind_103.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 104,
+      "filename": "wind_104.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 105,
+      "filename": "wind_105.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 106,
+      "filename": "wind_106.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 107,
+      "filename": "wind_107.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 108,
+      "filename": "wind_108.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 109,
+      "filename": "wind_109.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 110,
+      "filename": "wind_110.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 111,
+      "filename": "wind_111.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 112,
+      "filename": "wind_112.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 113,
+      "filename": "wind_113.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 114,
+      "filename": "wind_114.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 115,
+      "filename": "wind_115.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 116,
+      "filename": "wind_116.json",
+      "grid_points": 330
+    },
+    {
+      "elapsed_hours": 117,
+      "filename": "wind_117.json",
+      "grid_points": 330
+    }
+  ]
+}
