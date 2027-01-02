@@ -1,0 +1,150 @@
+{
+  "race_start": "2026-12-26T02:00:00+00:00",
+  "lat_bounds": [
+    -44.831819056047195,
+    -33.34459
+  ],
+  "lon_bounds": [
+    146.33,
+    154.23889329427982
+  ],
+  "spatial_resolution_deg": 0.25,
+  "time_step_hours": 1,
+  "files": [
+    {
+      "elapsed_hours": 142,
+      "filename": "wind_142.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 143,
+      "filename": "wind_143.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 144,
+      "filename": "wind_144.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 145,
+      "filename": "wind_145.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 146,
+      "filename": "wind_146.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 147,
+      "filename": "wind_147.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 148,
+      "filename": "wind_148.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 149,
+      "filename": "wind_149.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 150,
+      "filename": "wind_150.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 151,
+      "filename": "wind_151.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 152,
+      "filename": "wind_152.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 153,
+      "filename": "wind_153.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 154,
+      "filename": "wind_154.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 155,
+      "filename": "wind_155.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 156,
+      "filename": "wind_156.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 157,
+      "filename": "wind_157.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 158,
+      "filename": "wind_158.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 159,
+      "filename": "wind_159.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 160,
+      "filename": "wind_160.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 161,
+      "filename": "wind_161.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 162,
+      "filename": "wind_162.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 163,
+      "filename": "wind_163.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 164,
+      "filename": "wind_164.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 165,
+      "filename": "wind_165.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 166,
+      "filename": "wind_166.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 167,
+      "filename": "wind_167.json",
+      "grid_points": 336
+    },
+    {
+      "elapsed_hours": 168,
+      "filename": "wind_168.json",
+      "grid_points": 336
+    }
+  ]
+}

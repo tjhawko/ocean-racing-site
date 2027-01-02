@@ -1,0 +1,850 @@
+{
+  "race_start": "2026-12-26T02:00:00+00:00",
+  "lat_bounds": [
+    -44.831819056047195,
+    -33.34459
+  ],
+  "lon_bounds": [
+    146.33,
+    154.23889329427982
+  ],
+  "spatial_resolution_deg": 0.25,
+  "time_step_hours": 1,
+  "files": [
+    {
+      "elapsed_hours": -1,
+      "filename": "waves_-1.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 0,
+      "filename": "waves_0.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 1,
+      "filename": "waves_1.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 2,
+      "filename": "waves_2.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 3,
+      "filename": "waves_3.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 4,
+      "filename": "waves_4.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 5,
+      "filename": "waves_5.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 6,
+      "filename": "waves_6.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 7,
+      "filename": "waves_7.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 8,
+      "filename": "waves_8.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 9,
+      "filename": "waves_9.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 10,
+      "filename": "waves_10.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 11,
+      "filename": "waves_11.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 12,
+      "filename": "waves_12.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 13,
+      "filename": "waves_13.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 14,
+      "filename": "waves_14.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 15,
+      "filename": "waves_15.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 16,
+      "filename": "waves_16.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 17,
+      "filename": "waves_17.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 18,
+      "filename": "waves_18.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 19,
+      "filename": "waves_19.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 20,
+      "filename": "waves_20.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 21,
+      "filename": "waves_21.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 22,
+      "filename": "waves_22.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 23,
+      "filename": "waves_23.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 24,
+      "filename": "waves_24.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 25,
+      "filename": "waves_25.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 26,
+      "filename": "waves_26.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 27,
+      "filename": "waves_27.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 28,
+      "filename": "waves_28.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 29,
+      "filename": "waves_29.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 30,
+      "filename": "waves_30.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 31,
+      "filename": "waves_31.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 32,
+      "filename": "waves_32.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 33,
+      "filename": "waves_33.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 34,
+      "filename": "waves_34.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 35,
+      "filename": "waves_35.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 36,
+      "filename": "waves_36.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 37,
+      "filename": "waves_37.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 38,
+      "filename": "waves_38.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 39,
+      "filename": "waves_39.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 40,
+      "filename": "waves_40.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 41,
+      "filename": "waves_41.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 42,
+      "filename": "waves_42.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 43,
+      "filename": "waves_43.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 44,
+      "filename": "waves_44.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 45,
+      "filename": "waves_45.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 46,
+      "filename": "waves_46.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 47,
+      "filename": "waves_47.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 48,
+      "filename": "waves_48.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 49,
+      "filename": "waves_49.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 50,
+      "filename": "waves_50.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 51,
+      "filename": "waves_51.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 52,
+      "filename": "waves_52.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 53,
+      "filename": "waves_53.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 54,
+      "filename": "waves_54.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 55,
+      "filename": "waves_55.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 56,
+      "filename": "waves_56.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 57,
+      "filename": "waves_57.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 58,
+      "filename": "waves_58.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 59,
+      "filename": "waves_59.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 60,
+      "filename": "waves_60.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 61,
+      "filename": "waves_61.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 62,
+      "filename": "waves_62.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 63,
+      "filename": "waves_63.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 64,
+      "filename": "waves_64.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 65,
+      "filename": "waves_65.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 66,
+      "filename": "waves_66.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 67,
+      "filename": "waves_67.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 68,
+      "filename": "waves_68.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 69,
+      "filename": "waves_69.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 70,
+      "filename": "waves_70.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 71,
+      "filename": "waves_71.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 72,
+      "filename": "waves_72.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 73,
+      "filename": "waves_73.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 74,
+      "filename": "waves_74.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 75,
+      "filename": "waves_75.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 76,
+      "filename": "waves_76.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 77,
+      "filename": "waves_77.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 78,
+      "filename": "waves_78.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 79,
+      "filename": "waves_79.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 80,
+      "filename": "waves_80.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 81,
+      "filename": "waves_81.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 82,
+      "filename": "waves_82.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 83,
+      "filename": "waves_83.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 84,
+      "filename": "waves_84.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 85,
+      "filename": "waves_85.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 86,
+      "filename": "waves_86.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 87,
+      "filename": "waves_87.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 88,
+      "filename": "waves_88.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 89,
+      "filename": "waves_89.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 90,
+      "filename": "waves_90.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 91,
+      "filename": "waves_91.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 92,
+      "filename": "waves_92.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 93,
+      "filename": "waves_93.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 94,
+      "filename": "waves_94.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 95,
+      "filename": "waves_95.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 96,
+      "filename": "waves_96.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 97,
+      "filename": "waves_97.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 98,
+      "filename": "waves_98.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 99,
+      "filename": "waves_99.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 100,
+      "filename": "waves_100.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 101,
+      "filename": "waves_101.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 102,
+      "filename": "waves_102.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 103,
+      "filename": "waves_103.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 104,
+      "filename": "waves_104.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 105,
+      "filename": "waves_105.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 106,
+      "filename": "waves_106.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 107,
+      "filename": "waves_107.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 108,
+      "filename": "waves_108.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 109,
+      "filename": "waves_109.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 110,
+      "filename": "waves_110.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 111,
+      "filename": "waves_111.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 112,
+      "filename": "waves_112.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 113,
+      "filename": "waves_113.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 114,
+      "filename": "waves_114.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 115,
+      "filename": "waves_115.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 116,
+      "filename": "waves_116.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 117,
+      "filename": "waves_117.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 118,
+      "filename": "waves_118.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 119,
+      "filename": "waves_119.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 120,
+      "filename": "waves_120.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 121,
+      "filename": "waves_121.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 122,
+      "filename": "waves_122.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 123,
+      "filename": "waves_123.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 124,
+      "filename": "waves_124.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 125,
+      "filename": "waves_125.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 126,
+      "filename": "waves_126.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 127,
+      "filename": "waves_127.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 128,
+      "filename": "waves_128.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 129,
+      "filename": "waves_129.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 130,
+      "filename": "waves_130.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 131,
+      "filename": "waves_131.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 132,
+      "filename": "waves_132.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 133,
+      "filename": "waves_133.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 134,
+      "filename": "waves_134.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 135,
+      "filename": "waves_135.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 136,
+      "filename": "waves_136.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 137,
+      "filename": "waves_137.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 138,
+      "filename": "waves_138.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 139,
+      "filename": "waves_139.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 140,
+      "filename": "waves_140.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 141,
+      "filename": "waves_141.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 142,
+      "filename": "waves_142.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 143,
+      "filename": "waves_143.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 144,
+      "filename": "waves_144.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 145,
+      "filename": "waves_145.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 146,
+      "filename": "waves_146.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 147,
+      "filename": "waves_147.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 148,
+      "filename": "waves_148.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 149,
+      "filename": "waves_149.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 150,
+      "filename": "waves_150.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 151,
+      "filename": "waves_151.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 152,
+      "filename": "waves_152.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 153,
+      "filename": "waves_153.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 154,
+      "filename": "waves_154.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 155,
+      "filename": "waves_155.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 156,
+      "filename": "waves_156.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 157,
+      "filename": "waves_157.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 158,
+      "filename": "waves_158.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 159,
+      "filename": "waves_159.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 160,
+      "filename": "waves_160.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 161,
+      "filename": "waves_161.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 162,
+      "filename": "waves_162.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 163,
+      "filename": "waves_163.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 164,
+      "filename": "waves_164.json",
+      "grid_points": 278
+    },
+    {
+      "elapsed_hours": 165,
+      "filename": "waves_165.json",
+      "grid_points": 278
+    }
+  ]
+}
